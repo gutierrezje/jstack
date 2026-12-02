@@ -27,6 +27,13 @@ if (!existsSync(claudeManifestFile)) {
   failures.push(".claude-plugin/plugin.json name must match .codex-plugin/plugin.json");
 }
 
+const antigravityManifestFile = join(root, ".antigravity-plugin", "plugin.json");
+if (!existsSync(antigravityManifestFile)) {
+  failures.push(".antigravity-plugin/plugin.json is missing");
+} else if (JSON.parse(readFileSync(antigravityManifestFile, "utf8")).name !== codexManifest.name) {
+  failures.push(".antigravity-plugin/plugin.json name must match .codex-plugin/plugin.json");
+}
+
 // Codex reads `allow_implicit_invocation` from agents/openai.yaml; Claude Code reads
 // `disable-model-invocation` from SKILL.md frontmatter. Return a failure message when
 // the two runtimes disagree about whether the model may invoke this skill, else null.

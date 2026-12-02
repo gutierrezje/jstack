@@ -1,0 +1,27 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "jstack",
+  "displayName": "Jstack",
+  "version": "0.1.0",
+  "description": "Quota-aware multi-agent software workflows adapted from pstack for Antigravity, Claude Code, and Codex.",
+  "suggestedPrompts": [
+    "Use /jesus-mode to diagnose and fix a bug with evidence.",
+    "Use /arena to compare two implementation approaches and judge them.",
+    "Use /open-pr to prepare this branch, gather evidence, and open its review-ready pull request."
+  ],
+  "author": {
+    "name": "Jstack contributors"
+  },
+  "homepage": "https://github.com/gutierrezje/jstack",
+  "repository": "https://github.com/gutierrezje/jstack",
+  "license": "MIT",
+  "keywords": [
+    "antigravity",
+    "claude-code",
+    "codex",
+    "skills",
+    "agents",
+    "routing",
+    "software-engineering"
+  ]
+}

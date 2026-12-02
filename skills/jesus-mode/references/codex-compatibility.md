@@ -1,6 +1,6 @@
 # Codex compatibility contract
 
-On Claude Code, read the [Claude Code compatibility overlay](claude-compatibility.md) first; it overrides this contract where they conflict.
+On Claude Code, read the [Claude Code compatibility overlay](claude-compatibility.md) first; on Antigravity, read the [Antigravity compatibility overlay](antigravity-compatibility.md) first. Each overlay overrides this contract where they conflict.
 
 This contract overrides Cursor-specific mechanics retained in the ported pstack workflows. Preserve the workflow's intent and completion criteria while applying these substitutions.
 
@@ -33,7 +33,7 @@ This contract overrides Cursor-specific mechanics retained in the ported pstack 
 
 ## Review authorization
 
-On Claude Code, apply [claude-compatibility.md](claude-compatibility.md) to this section first.
+On Claude Code, apply [claude-compatibility.md](claude-compatibility.md) to this section first; on Antigravity, apply [antigravity-compatibility.md](antigravity-compatibility.md) first.
 
 Native Codex delegation and a separately launched reviewer are different
 execution paths. Describe the actual path; a subprocess is not evidence of an
@@ -64,7 +64,7 @@ not change sandbox, network, managed-policy, or approval requirements.
 
 ## GitHub transport
 
-On Claude Code, apply [claude-compatibility.md](claude-compatibility.md) to this section first.
+On Claude Code, apply [claude-compatibility.md](claude-compatibility.md) to this section first; on Antigravity, apply [antigravity-compatibility.md](antigravity-compatibility.md) first.
 
 - Use the GitHub CLI or an installed GitHub/Codex plugin for PR and issue operations, with the native browser attachment-upload exception below. Use `gh api` when the high-level CLI lacks a required field or thread-aware operation.
 - Use UI control against the product under test and to capture screenshots. The signed-in GitHub attachment picker may also upload evidence; keep PR creation, body updates, readback, checks, review state, and lifecycle changes in the CLI or plugin.
@@ -151,7 +151,7 @@ PR; mark remote delivery and playback as untested.
 
 ## Related task context
 
-On Claude Code, apply [claude-compatibility.md](claude-compatibility.md) to this section first.
+On Claude Code, apply [claude-compatibility.md](claude-compatibility.md) to this section first; on Antigravity, apply [antigravity-compatibility.md](antigravity-compatibility.md) first.
 
 Use this when the user refers to prior work or a missing earlier decision affects the current task. Recover useful decisions and evidence without importing unrelated conversation history.
 
@@ -164,7 +164,7 @@ Use this when the user refers to prior work or a missing earlier decision affect
 
 ## External and destructive actions
 
-On Claude Code, apply [claude-compatibility.md](claude-compatibility.md) to this section first.
+On Claude Code, apply [claude-compatibility.md](claude-compatibility.md) to this section first; on Antigravity, apply [antigravity-compatibility.md](antigravity-compatibility.md) first.
 
 - Follow the active Codex authorization boundary. Opening or merging PRs, force-pushing, deploying, posting externally, enabling automerge, deleting worktrees, clearing caches, or deleting simulators requires scope that actually authorizes it.
 - Resolve exact targets before destructive operations. Prefer recoverable operations and preserve unrelated work.

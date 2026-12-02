@@ -27,7 +27,7 @@ selection and a retrieved shipping example grant no authority. Prepare the exact
 operation and evidence before asking for missing authority; continue independent
 preparation while that action waits. Follow the
 [external-action contract](../jesus-mode/references/codex-compatibility.md#external-and-destructive-actions).
-Read its Claude Code overlay when running there.
+Read its Claude Code or Antigravity overlay when running there.
 
 Discover automatic release triggers and issue closures before merging. A merge
 that triggers a production deployment, publication, or issue closure needs
