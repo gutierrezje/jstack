@@ -143,52 +143,60 @@ Lookup work is cheap, reversible retrieval whose output the parent can check dir
 ## Antigravity routes
 
 On Antigravity, keep every role, Pstack role, topology, and fan-out above,
-exclude Carbon and Argon completely, and split work across the two remaining
-quota pools so heavy sessions do not exhaust a single pool early:
+exclude Carbon and Argon completely, and weight usage toward the larger Gemini
+4 weekly pool (~75–80% of volume) while reserving the tighter Claude 5.5
+partner pool (~20–25%) for high-leverage cross-family diversity (independent
+reviews, adversarial/competing arms) and 5-hour Gemini burst overflow:
 
 - **Forbidden models (never select or fall back to)**: `gemini-4-carbon-*`,
   `gemini-4-argon-*`, `gemini-pro-orchestrator` (Orchestrator Carbon), and
   `gemini-pro-orchestrator-argon` (Orchestrator Argon).
-- **Gemini 4 pool**: `gemini-4-neon-*` (frontier planning, synthesis, and
-  judgment) and `gemini-4-hydrogen-*` (fast, high-headroom lookups,
-  exploration, verification, and mechanical edits).
-- **Claude 5.5 partner pool**: `claude-opus-5-5-*` (rare frontier architecture
-  and hardest unresolved work) and `claude-sonnet-5-5-*` (primary
-  implementation, debugging, performance investigation, and deep review).
+- **Gemini 4 pool (primary volume, high weekly headroom)**: `gemini-4-hydrogen-*`
+  (fast, high-headroom lookups, exploration, verification, mechanical edits,
+  and bounded execution) and `gemini-4-neon-*` (routine planning, execution,
+  architecture, and hardest unresolved work).
+- **Claude 5.5 partner pool (surgical cross-family & overflow, tighter weekly
+  quota)**: `claude-sonnet-5-5-medium` (default for independent reviews,
+  adversarial arms, competing implementation candidates, and 5h Gemini
+  overflow; escalate to `high` only for high-risk/security/concurrency diffs)
+  and `claude-opus-5-5-low`/`medium` (rare frontier diversity in Architect or
+  Arena design).
 
 | Tier | Exact Antigravity `model` (`swarm` / `agy -p`) | Quota pool | Subagent / workflow `model` tier | Cross-pool fallback (on quota/capacity limit) |
 | --- | --- | --- | --- | --- |
-| Astra (`gpt-6-astra`) | `claude-opus-5-5-medium` (escalate to `claude-opus-5-5-high` only if unresolved) | Claude 5.5 | `pro` | `gemini-4-neon-high` (escalate to `gemini-4-neon-xhigh`) |
-| Sol (`gpt-6-sol`) | `gemini-4-neon-medium` (`gemini-4-neon-low` for quick prose or synthesis) | Gemini 4 | `inherit` (or `pro` if parent is Hydrogen) | `claude-sonnet-5-5-high` (or `claude-opus-5-5-low`) |
-| Luna Max | `claude-sonnet-5-5-high` (`claude-sonnet-5-5-medium` for bounded execution) | Claude 5.5 | `inherit` (or `pro` for complex work) | `gemini-4-neon-medium` (`gemini-4-hydrogen-xhigh` for bounded execution) |
-| Luna High | `gemini-4-hydrogen-high` | Gemini 4 | `inherit` (or `flash` for light edits) | `claude-sonnet-5-5-medium` (`claude-sonnet-5-5-low` for mechanical edits) |
+| Astra (`gpt-6-astra`) | `gemini-4-neon-high` (escalate to `gemini-4-neon-xhigh` only if unresolved) | Gemini 4 | `pro` | `claude-opus-5-5-medium` (or `claude-opus-5-5-low`) |
+| Sol (`gpt-6-sol`) | `gemini-4-neon-medium` (`gemini-4-neon-low` for quick prose or synthesis) | Gemini 4 | `inherit` (or `pro` if parent is Hydrogen) | `claude-sonnet-5-5-medium` |
+| Luna Max | `gemini-4-neon-medium` (`gemini-4-hydrogen-xhigh` for bounded execution or hillclimb) | Gemini 4 | `inherit` (or `pro` for complex work) | `claude-sonnet-5-5-medium` (also 5h overflow when Gemini 5h is low) |
+| Luna High | `gemini-4-hydrogen-high` | Gemini 4 | `inherit` (or `flash` for light edits) | `claude-sonnet-5-5-low` |
 | Luna High, lookup work | `gemini-4-hydrogen-medium` (`gemini-4-hydrogen-low` for trivial lookups) | Gemini 4 | `flash` (`flash_lite` for trivial high-volume sweeps) | `claude-sonnet-5-5-low` |
-| Terra High | `claude-sonnet-5-5-high` (or `gemini-4-hydrogen-xhigh` when another arm already uses Sonnet) | Balanced | `inherit` | Opposite pool non-duplicate allowed model |
+| Terra High | `gemini-4-hydrogen-xhigh` (or `claude-sonnet-5-5-medium` when no other arm uses Claude) | Balanced | `inherit` | Opposite pool non-duplicate allowed model |
 
 Lookup work matches the definition in [Claude Code routes](#claude-code-routes):
 cheap, reversible retrieval whose output the parent checks directly (repository
 exploration, test discovery and running, documentation or API fact lookup, the
-How explorer, and Swarm exploration arms). Routing lookups and routine
-mechanical work to Hydrogen preserves both Neon and Claude partner quota;
-routing heavy implementation and debugging to Sonnet offsets Gemini pool draw
-and adds cross-family diversity.
+How explorer, and Swarm exploration arms). Keeping routine execution and
+lookups on Gemini (`Hydrogen` and `Neon`) protects the tighter Claude weekly
+quota so Claude stays available for independent reviews, competing candidates,
+and 5h Gemini burst overflow.
 
 ### Quota-aware multi-agent splits
 
-When dispatching exact-model workers (`swarm` or `agy -p`), spread parallel arms
-across both pools instead of stacking every worker on one model:
+When dispatching exact-model workers (`swarm` or `agy --model <id> -p`), keep
+at most one Claude arm per panel by default (at `medium` or `low` effort) so a
+single multi-agent run does not burn a disproportionate slice of weekly Claude
+quota:
 
-- **Architect**: Runner 1 (`Sol`) on `gemini-4-neon-medium` (or `high`), Runner 2 (`Astra`) on `claude-opus-5-5-medium`.
-- **Arena design**: Candidate 1 (`Sol`) on `gemini-4-neon-medium`, Candidate 2 (`Terra`) on `claude-sonnet-5-5-high`, Candidate 3 (`Astra`) on `claude-opus-5-5-medium`.
-- **Arena implementation**: Candidate 1 (`Sol`) on `gemini-4-neon-medium`, Candidate 2 (`Luna Max`) on `claude-sonnet-5-5-high`, Candidate 3 (`Luna High`, when N=3) on `gemini-4-hydrogen-high`.
-- **Interrogate**: Correctness adversary on `claude-sonnet-5-5-high`, architecture/edge-case adversary on `gemini-4-neon-medium`, optional 3rd adversary on the opposite pool from the author (`claude-opus-5-5-medium` or `gemini-4-neon-high`).
-- **Independent review gate**: Pick the opposite pool from the code author — `claude-sonnet-5-5-high` for Gemini-authored code, or `gemini-4-neon-medium` for Claude-authored code.
-- **How / Why / Reflect**: Keep lookup-heavy explorers and tooling arms on `gemini-4-hydrogen-medium`/`high`, split multi-investigator/critic pairs across `gemini-4-hydrogen-high` and `claude-sonnet-5-5-medium`/`high`, and keep synthesis on `gemini-4-neon-medium`.
-- **Swarm**: Put exploration and verification arms on `gemini-4-hydrogen-medium`/`high` and split implementation arms across `claude-sonnet-5-5-medium` and `gemini-4-hydrogen-high`.
+- **Architect**: Runner 1 (`Sol`) on `gemini-4-neon-high`, Runner 2 (`Astra`) on `claude-opus-5-5-low` (or `claude-sonnet-5-5-high` when Opus is unnecessary).
+- **Arena design**: Candidate 1 (`Sol`) on `gemini-4-neon-high`, Candidate 2 (`Terra`) on `gemini-4-hydrogen-xhigh`, Candidate 3 (`Astra`) on `claude-opus-5-5-low`.
+- **Arena implementation**: Candidate 1 (`Sol`) on `gemini-4-neon-medium`, Candidate 2 (`Luna Max`) on `claude-sonnet-5-5-medium`, Candidate 3 (`Luna High`, when N=3) on `gemini-4-hydrogen-high`.
+- **Interrogate**: Architecture/edge-case adversary on `gemini-4-neon-medium`, correctness adversary on `claude-sonnet-5-5-medium` (`high` only for high-risk changes), optional 3rd adversary on `gemini-4-neon-high` (or `claude-opus-5-5-low` if contested).
+- **Independent review gate**: Pick the opposite pool from the code author — `claude-sonnet-5-5-medium` (`high` only for high-risk/security/concurrency diffs) for Gemini-authored code, or `gemini-4-neon-medium` for Claude-authored code.
+- **How / Why / Reflect**: Keep lookup-heavy explorers, tooling, and investigators on `gemini-4-hydrogen-medium`/`high`, synthesis on `gemini-4-neon-medium`, and add one `claude-sonnet-5-5-medium` critic/divergent arm only when cross-family perspective matters.
+- **Swarm**: Put exploration and verification arms on `gemini-4-hydrogen-medium`/`high` and implementation arms on `gemini-4-hydrogen-xhigh` or `gemini-4-neon-medium`, spilling over to `claude-sonnet-5-5-medium` when Gemini's 5h limit is tight or for an independent verifier.
 
 ### Dispatch and session notes
 
 - Skip [named-agent dispatch](#named-agent-dispatch) and service tiers; they are Codex-only.
-- For the parent session itself, prefer `Orchestrator (Neon)` (`gemini-pro-orchestrator-neon`) with `Gemini 4 Hydrogen` or `Claude Sonnet 5.5` as the executor, or a standalone non-Carbon, non-Argon model (`gemini-4-neon-medium`, `claude-sonnet-5-5-medium`, or `gemini-4-hydrogen-high`).
+- For the parent session itself, prefer `Orchestrator (Neon)` (`gemini-pro-orchestrator-neon`) with `Gemini 4 Hydrogen` as the executor, or a standalone non-Carbon, non-Argon model (`gemini-4-neon-medium`, `gemini-4-hydrogen-high`, or `claude-sonnet-5-5-medium` when Gemini's 5h window is tight).
 - `invoke_subagent` and `run_workflow` accept only tier enums (`inherit`, `flash_lite`, `flash`, `pro`), not exact model IDs. Use the subagent-tier column there and report the tier honestly. Use `swarm` (exact `model` verified via `swarm(action="models", all=true)`) or read-only `agy --model <id> -p "<prompt>"` (verified via `agy models`) when exact model pinning or cross-pool separation is needed.
 - On a quota or capacity error in a swarm, move the waiting worker to its cross-pool fallback with `swarm(action="model")` and report the switch once. If a mapped model is rejected or unavailable, report the mismatch once and use the nearest listed allowed model — never Carbon or Argon, and never fall back silently.

@@ -35,7 +35,7 @@ On Antigravity (App, CLI `agy`, or IDE), apply the [Codex compatibility contract
 
 ## Review authorization
 
-- Prefer a fresh independent reviewer on the opposite model pool from the code author: `claude-sonnet-5-5-high` for Gemini-authored changes, or `gemini-4-neon-medium` for Claude-authored changes, dispatched via `swarm` or read-only `agy --model <id> -p "<prompt>"` (permitted by Antigravity Terms/FAQ for unmodified local CLI runs).
+- Prefer a fresh independent reviewer on the opposite model pool from the code author: `claude-sonnet-5-5-medium` (`high` only for high-risk/security/concurrency diffs) for Gemini-authored changes, or `gemini-4-neon-medium` for Claude-authored changes, dispatched via `swarm` or read-only `agy --model <id> -p "<prompt>"` (permitted by Antigravity Terms/FAQ for unmodified local CLI runs).
 - When running an independent review through `invoke_subagent` (`research` or a read-only `define_subagent`), note that `invoke_subagent` provides fresh context but cannot pin a cross-family model ID directly.
 - `codex review` remains an optional external CLI second opinion when installed and authorized under the Codex contract.
 - Report the actual review path (`swarm`, `agy -p`, `invoke_subagent`, or external CLI) and exact model ID or tier used.
