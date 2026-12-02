@@ -1,6 +1,6 @@
 # Jstack
 
-Jstack is a Codex and Claude Code plugin for software work. It routes tasks between models and
+Jstack is a Codex, Claude Code, and Antigravity plugin for software work. It routes tasks between models and
 bundles skills for planning, investigation, implementation, review, and
 verification.
 
@@ -82,6 +82,24 @@ are namespaced, so `$arena` becomes `/jstack:arena`. Claude Code reads the same
 [Claude Code routes](skills/jesus-mode/references/routes.md#claude-code-routes),
 and runtime differences live in the
 [Claude Code compatibility overlay](skills/jesus-mode/references/claude-compatibility.md).
+
+### Antigravity
+
+Install from a local checkout (or repository URL) using the Antigravity CLI:
+
+```bash
+agy plugin validate .
+agy plugin install .
+```
+
+Antigravity reads `.antigravity-plugin/plugin.json`, `rules/AGENTS.md`, and the
+shared `skills/` directory; skills invoke via `/<name>` (such as `/jesus-mode`
+or `/arena`). Tier names map across Gemini 4 (`Neon`, `Hydrogen`) and Claude
+5.5 (`Opus`, `Sonnet`) in
+[Antigravity routes](skills/jesus-mode/references/routes.md#antigravity-routes)
+— excluding Carbon and Argon and balancing load across both quota pools — and
+runtime differences live in the
+[Antigravity compatibility overlay](skills/jesus-mode/references/antigravity-compatibility.md).
 
 ## Use
 
