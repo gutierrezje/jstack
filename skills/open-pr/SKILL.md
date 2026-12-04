@@ -133,7 +133,8 @@ and the result this PR delivers.>
   a manual deploy, migration approval, or new binary, using the repository's
   release instructions for those terms.
 - Add `## Follow-ups` last, before the model line, for work the session found
-  but left out of this PR: one line each, linking its issue when one exists.
+  but left out of this PR: one line each, linking its issue or naming the
+  session it was handed to.
   Update it when later work raises or settles one;
   [$ship](../ship/references/merge.md#record-follow-ups) reads it before merging.
 

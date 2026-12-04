@@ -47,6 +47,12 @@ Record each one in one of these places:
 - **PR body.** List it under `## Follow-ups` when issue creation is not
   authorized. This needs only the PR-edit authority of
   [$open-pr](../../open-pr/SKILL.md).
+- **Separate session.** When the runtime can start another user-visible
+  session or task, offer one for work that deserves it. It becomes a home only
+  once the user starts it or asks you to; a pending offer or proposal ends with
+  this session. Give it a self-contained brief, and also list it under
+  `## Follow-ups` as handed off, naming the session, so the PR keeps the trail
+  when either session is archived.
 - **Dropped.** Give a one-line reason in the ship report when it turned out
   not to be real work.
 
