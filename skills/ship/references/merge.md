@@ -32,6 +32,29 @@ passing required checks and current review and QA evidence for the frozen head.
 If the head or base changes, refresh acceptance and the affected coverage before
 merging.
 
+## Record follow-ups
+
+Before landing, give every follow-up the session raised a home that outlives
+the session. Gather work recommended but not done, findings marked out of
+scope, questions still waiting for the user, and pending new-task proposals
+from the conversation, its handoffs, and the PR's `## Follow-ups` section.
+Record each one in one of these places:
+
+- **Issue.** Create it in the repository's issue format and link the PR, when
+  the user's request or a standing instruction covers follow-up issues (see
+  [issues](issues.md#reconcile-after-delivery)). Otherwise draft the set in
+  chat and ask once for all of it.
+- **PR body.** List it under `## Follow-ups` when issue creation is not
+  authorized. This needs only the PR-edit authority of
+  [$open-pr](../../open-pr/SKILL.md).
+- **Dropped.** Give a one-line reason in the ship report when it turned out
+  not to be real work.
+
+A question still waiting for the user blocks the merge until it is answered or
+recorded as an issue or PR follow-up. Read back each created issue and the
+edited PR body before landing. A body edit leaves the head unchanged and does
+not reopen acceptance.
+
 ## Land and confirm
 
 Use the repository's permitted merge method and an expected-head guard. For a
@@ -71,6 +94,7 @@ read their result. Prepare a manual obligation's exact operation and ask for
 its authority, unless the user's request already covers it. Report a PR as
 merged but not deployed while any obligation is pending, failed, or handed off.
 
-Completion: each landed PR had valid acceptance at merge time, the forge
-confirms it merged, the intended base contains its resulting revision, and each
-post-merge obligation finished or is reported with its owner.
+Completion: each landed PR had valid acceptance at merge time, every follow-up
+it raised lives in an issue or its PR body or was dropped with a reason, the
+forge confirms it merged, the intended base contains its resulting revision,
+and each post-merge obligation finished or is reported with its owner.

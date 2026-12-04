@@ -63,3 +63,18 @@ when the setup selected a named Herdr server session.
 Herdr's server owns the processes after a client detaches. Terminal Computer Use
 may reject Kitty and other terminal apps. In that case, finish through Herdr's
 CLI and ask the user to type the single attach command.
+
+## Tear down
+
+Close only the session or workspace this setup created, with the same socket or
+session arguments used during setup:
+
+- tmux: `tmux kill-session -t "$qa_session"`, then confirm it is absent from
+  `tmux list-sessions`.
+- Zellij: `zellij kill-session "$qa_session"`, then `zellij delete-session
+  "$qa_session"` so it cannot be resurrected. Confirm with `zellij list-sessions`.
+- Herdr: `herdr workspace close <workspace-id>`, then confirm with `herdr
+  workspace list`.
+
+Closing a session hangs up its panes' foreground processes. A child that
+detached or was reparented keeps running, so check for survivors afterwards.

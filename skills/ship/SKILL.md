@@ -49,9 +49,10 @@ user's scope or would close an unresolved issue.
    target only when its identity and result are proved. An interrupted or
    ambiguous deployment needs a status read before a retry. This step ends with
    the next incomplete phase identified and earlier results confirmed or marked stale.
-3. **Merge when selected.** Follow [merge](references/merge.md). This phase ends
-   with every landed PR confirmed merged at its recorded revision; report the
-   first blocked PR and retain its dependent stack.
+3. **Merge when selected.** Follow [merge](references/merge.md), including
+   [recording follow-ups](references/merge.md#record-follow-ups) before the
+   merge. This phase ends with every landed PR confirmed merged at its recorded
+   revision; report the first blocked PR and retain its dependent stack.
 4. **Release when selected.** Follow [release](references/release.md), including
    when merging started an automatic rollout. This phase ends when the intended
    source is released to each selected target and the relevant live checks pass,
@@ -73,8 +74,9 @@ history rewrites, and wider repairs use their own applicable authority.
 ## Completion
 
 Report in chat the merged PRs and revisions, released targets and source
-identities, live verification, issue outcomes, cleanup results, and remaining
-blockers.
+identities, live verification, issue outcomes, where each follow-up was
+recorded, cleanup results, and remaining blockers. Once every follow-up has a
+durable home, say that closing or archiving the session loses nothing.
 Call the work shipped only when every selected delivery phase is verified.
 Distinguish merged, deployed, verified, issues reconciled, and cleaned up in
 partial outcomes.

@@ -132,6 +132,10 @@ and the result this PR delivers.>
   affected surface and whether the repository's automation ships it or it needs
   a manual deploy, migration approval, or new binary, using the repository's
   release instructions for those terms.
+- Add `## Follow-ups` last, before the model line, for work the session found
+  but left out of this PR: one line each, linking its issue when one exists.
+  Update it when later work raises or settles one;
+  [$ship](../ship/references/merge.md#record-follow-ups) reads it before merging.
 
 For a stack, each child PR targets its parent's branch and rebases onto the parent's exact tip. As a parent merges, move the child onto trunk per [$ship](../ship/SKILL.md). Prefer several narrow PRs to one large PR.
 
