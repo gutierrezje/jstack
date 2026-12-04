@@ -6,7 +6,7 @@
 import { execFile, spawn, spawnSync } from "node:child_process";
 import {
   existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync,
-  renameSync, rmSync, rmdirSync, writeFileSync,
+  renameSync, rmSync, rmdirSync, symlinkSync, writeFileSync,
 } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { basename, dirname, join, resolve, sep } from "node:path";
@@ -71,11 +71,15 @@ function gitOut(cwd, ...args) {
   return result.out;
 }
 
+// Resolve symlinks even when the path's tail no longer exists, so a deleted
+// worktree named through an alias (macOS /var for /private/var) still matches.
 function canonical(path) {
+  const absolute = resolve(path);
   try {
-    return realpathSync(path);
+    return realpathSync(absolute);
   } catch {
-    return resolve(path);
+    const parent = dirname(absolute);
+    return parent === absolute ? absolute : join(canonical(parent), basename(absolute));
   }
 }
 
@@ -610,6 +614,12 @@ async function selfTest() {
     check(!outcome(dirty).removed && outcome(dirty).outcome.startsWith("kept: dirty"), `dirty: ${outcome(dirty).outcome}`);
     check(outcome(squashed).outcome.startsWith("head moved"), `squashed: ${outcome(squashed).outcome}`);
     check(outcome(moved).removed && !existsSync(join(repo, ".git", "jstack", "resources", "worktree-recorded.json")), `moved: ${outcome(moved).outcome}`);
+    const aliasedGone = add("aliased-gone");
+    const aliasedHead = headOf(aliasedGone);
+    rmSync(aliasedGone, { recursive: true, force: true });
+    symlinkSync(root, join(root, "alias"));
+    const [aliased] = await remove([`${join(root, "alias", "aliased-gone")}=${aliasedHead}`], options);
+    check(aliased.removed, `a missing worktree named through a symlink: ${aliased.outcome}`);
     const left = listWorktrees(commonDirOf(repo)).map((wt) => wt.real);
     check(outcome(gone).removed && !left.includes(gone), `gone: ${outcome(gone).outcome}`);
     check(left.includes(alsoGone), "remove must not prune worktrees it was not given");
