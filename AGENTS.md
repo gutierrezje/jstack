@@ -17,7 +17,7 @@ Jstack is a Codex, Claude Code, and Antigravity plugin containing portable agent
 - `skills/jesus-mode/references/claude-compatibility.md`: Claude Code overrides layered on the Codex contract. Put Claude-specific behavior here, not in individual skills.
 - `skills/jesus-mode/references/antigravity-compatibility.md`: Antigravity overrides layered on the Codex contract. Put Antigravity-specific behavior here, not in individual skills.
 - `scripts/validate.mjs`: repository-level structural and link checks.
-- Tests, fixtures, and eval corpora never live on `main`, because every file there ships in each install. Statechart's suite lives on the `statechart-tests` branch; mount it with `git worktree add skills/statechart/scripts/test statechart-tests`.
+- Tests, fixtures, and eval corpora never live on `main`, because every file there ships in each install. See [Statechart](#statechart) for the one suite Jstack runs.
 
 ## Rules
 
@@ -29,6 +29,14 @@ Jstack is a Codex, Claude Code, and Antigravity plugin containing portable agent
 - Preserve Codex authorization boundaries. A skill must not grant itself permission to publish, deploy, merge, delete, or message third parties.
 - Internal agents share a checkout. Parallel writers must use disjoint files or separate worktrees.
 - Rename colliding upstream skills instead of overwriting broadly installed skills. This repo uses `$pstack-tdd` and `$pstack-teach`.
+
+## Statechart
+
+When you change `skills/statechart/`:
+
+- Its tests live on the `statechart-tests` branch. Mount them with `git worktree add skills/statechart/scripts/test statechart-tests`, then in `skills/statechart/scripts` run `npm ci`, `npm run typecheck`, and `npm test` with `JAVA` (Java 21) and `TLA2TOOLS` (from `node setup-tlc.ts --download --dir <new dir>`) set. Use Node 24, as CI does; Node 22.14 fails the launcher and pipeline tests.
+- When behavior changes, push the updated tests to `statechart-tests` first. CI on `main` runs against that branch's tip.
+- Record upstream-derived changes in `skills/statechart/UPSTREAM.json`.
 
 ## Verification
 
