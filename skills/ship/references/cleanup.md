@@ -47,8 +47,9 @@ attached managed checkouts; retain needed ignored files separately because archi
 snapshots may exclude them. Remove clean, unmanaged targets with
 `sweep.mjs remove <path>=<head>...`. It re-checks each target's head and class
 immediately before plain `git worktree remove`, refuses anything not
-`merged-clean`, prunes, reads the worktree list back, and deletes the removed
-worktree's resource record. Git deletes ignored files with the worktree, so
+`merged-clean` or `prunable`, reads the worktree list back, and deletes the
+removed worktree's resource record. It refuses every target when the process
+scan fails. Git deletes ignored files with the worktree, so
 first preserve any the report lists, such as environment files. Within authorized cleanup, preserve dirty and unclassified
 files in persistent app recovery storage or a named task-owned recovery directory
 outside removal targets, together with the source identity and restoration steps.
