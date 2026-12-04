@@ -100,7 +100,7 @@ function worktreeIdentity(path) {
   const root = canonical(gitOut(path, "rev-parse", "--show-toplevel"));
   const commonDir = commonDirOf(root);
   const gitDir = canonical(resolve(root, gitOut(root, "rev-parse", "--git-dir")));
-  const id = gitDir === commonDir ? "primary" : basename(gitDir);
+  const id = gitDir === commonDir ? "primary" : `worktree-${basename(gitDir)}`;
   return { root, commonDir, file: recordFile(commonDir, id) };
 }
 
@@ -228,7 +228,7 @@ function listWorktrees(commonDir) {
       else if (key === "prunable") wt.prunable = value || "gitdir points to a missing location";
     }
     wt.real = canonical(wt.path);
-    wt.id = wt.primary ? "primary" : ids.get(wt.real) ?? null;
+    wt.id = wt.primary ? "primary" : ids.has(wt.real) ? `worktree-${ids.get(wt.real)}` : null;
     return wt;
   }).filter((wt) => !wt.bare);
 }
@@ -274,7 +274,7 @@ function loadPullRequests(commonDir, remote) {
 function processesByWorktree(roots) {
   const found = new Map();
   const result = run("lsof", ["-nP", "-w", "-F", "pcn"], { timeout: 60_000 });
-  if (!result.out) return { found, failure: `process scan failed (lsof: ${result.err})` };
+  if (!result.ok) return { found, failure: `process scan failed (lsof: ${result.err})` };
   const commands = new Map(run("ps", ["-axww", "-o", "pid=,command="]).out.split("\n")
     .map((line) => line.trim().match(/^(\d+) (.*)$/)).filter(Boolean).map(([, pid, command]) => [Number(pid), command]));
   let pid = 0;
@@ -320,17 +320,18 @@ function mergeProof(commonDir, wt, ctx) {
   return { status: "unmerged", reason: `commits beyond ${ctx.base}; ${why}` };
 }
 
-function classify(commonDir, wt, ctx) {
+function classify(commonDir, wt, ctx, scan) {
   if (wt.primary) return ["primary", "main worktree"];
   if (wt.current) return ["current", "this command runs here"];
-  if (wt.prunable) return ["prunable", wt.prunable];
+  if (scan.failure && !wt.prunable) return ["unknown", scan.failure];
   if (wt.recordError) return ["broken", `unreadable resource record: ${wt.recordError}`];
-  if (!wt.status.ok) return ["broken", `git status failed: ${wt.status.err}`];
   const busy = [];
   if (wt.locked) busy.push(`locked: ${wt.locked}`);
   if (wt.processes.length) busy.push(`${wt.processes.length} process(es) inside (${wt.processes.filter((p) => p.recorded).length} recorded)`);
   if (wt.held.length) busy.push(`record holds ${wt.held.join(", ")}`);
   if (busy.length) return ["in-use", busy.join("; ")];
+  if (wt.prunable) return ["prunable", wt.prunable];
+  if (!wt.status.ok) return ["broken", `git status failed: ${wt.status.err}`];
   if (wt.status.out) return ["dirty", `${wt.status.out.split("\n").length} changed or untracked path(s)`];
   const proof = mergeProof(commonDir, wt, ctx);
   if (proof.status === "error") return ["broken", proof.reason];
@@ -357,6 +358,20 @@ function gather(commonDir, wt, ctx, scan) {
   const age = wt.prunable ? null : git(commonDir, "show", "-s", "--format=%ct", wt.head);
   wt.ageDays = age?.ok ? Math.floor((Date.now() / 1000 - Number(age.out)) / 86400) : null;
   wt.status = wt.prunable ? null : git(wt.path, "status", "--porcelain", "--untracked-files=normal");
+}
+
+function assess(wt, ctx, scan) {
+  gather(ctx.commonDir, wt, ctx, scan);
+  [wt.class, wt.reason] = classify(ctx.commonDir, wt, ctx, scan);
+  const ignored = wt.class === "merged-clean" ? git(wt.path, "ls-files", "--others", "--ignored", "--exclude-standard", "--directory").out : "";
+  wt.ignoredEnv = ignored.split("\n").filter((path) => /(^|\/)\.env[^/]*$/.test(path));
+  return wt;
+}
+
+// A fresh worktree list and process scan. remove takes one per target.
+function snapshot(ctx) {
+  const worktrees = listWorktrees(ctx.commonDir);
+  return { worktrees, scan: processesByWorktree(new Set(worktrees.map((wt) => wt.real))) };
 }
 
 const execFileAsync = promisify(execFile);
@@ -395,27 +410,27 @@ function mergedRemoteBranches(commonDir, remote, ctx, checkedOut) {
   return merged;
 }
 
-async function inventory({ repo, remote, gh, sizes, prs }) {
+function context({ repo, remote, gh, prs }) {
   const commonDir = commonDirOf(repo);
   const name = defaultBranch(commonDir, remote);
   const here = git(process.cwd(), "rev-parse", "--show-toplevel");
-  const ctx = {
+  return {
+    commonDir,
     base: `${remote}/${name}`,
     defaultBranch: name,
     prs: prs ?? (gh ? loadPullRequests(commonDir, remote) : noPrs("PR lookup skipped (--no-gh)")),
     current: here.ok ? canonical(here.out) : null,
   };
-  const worktrees = listWorktrees(commonDir);
-  const scan = processesByWorktree(new Set(worktrees.map((wt) => wt.real)));
-  const sizeMap = sizes ? await sizesKB(worktrees.filter((wt) => !wt.prunable).map((wt) => wt.path)) : new Map();
+}
+
+async function inventory(options) {
+  const ctx = context(options);
+  const { commonDir } = ctx;
+  const { worktrees, scan } = snapshot(ctx);
+  const sizeMap = options.sizes ? await sizesKB(worktrees.filter((wt) => !wt.prunable).map((wt) => wt.path)) : new Map();
   for (const wt of worktrees) {
-    gather(commonDir, wt, ctx, scan);
+    assess(wt, ctx, scan);
     wt.sizeKB = sizeMap.get(wt.path) ?? null;
-    [wt.class, wt.reason] = scan.failure && !wt.prunable && !wt.primary && !wt.current
-      ? ["unknown", scan.failure]
-      : classify(commonDir, wt, ctx);
-    const ignored = wt.class === "merged-clean" ? git(wt.path, "ls-files", "--others", "--ignored", "--exclude-standard", "--directory").out : "";
-    wt.ignoredEnv = ignored.split("\n").filter((path) => /(^|\/)\.env[^/]*$/.test(path));
   }
 
   const liveIds = new Set(worktrees.map((wt) => wt.id).filter(Boolean));
@@ -426,7 +441,7 @@ async function inventory({ repo, remote, gh, sizes, prs }) {
   const checkedOut = new Set(worktrees.map((wt) => wt.branch).filter(Boolean));
   return {
     repository: commonDir, base: ctx.base, notes: [ctx.prs.note, scan.failure].filter(Boolean), worktrees,
-    remoteBranches: { autoDeleteOnMerge: ctx.prs.autoDelete, merged: mergedRemoteBranches(commonDir, remote, ctx, checkedOut) },
+    remoteBranches: { autoDeleteOnMerge: ctx.prs.autoDelete, merged: mergedRemoteBranches(commonDir, options.remote, ctx, checkedOut) },
     orphanRecords,
   };
 }
@@ -486,14 +501,16 @@ async function remove(targets, options) {
     if (at < 1 || !/^([0-9a-f]{40}|[0-9a-f]{64})$/.test(head)) throw new Error(`target must be <path>=<full head sha>; got ${target}`);
     return { path: canonical(target.slice(0, at)), head };
   });
-  const report = await inventory({ ...options, sizes: false });
+  const ctx = context(options);
   return parsed.map((target) => {
-    const wt = report.worktrees.find((item) => item.real === target.path);
-    if (!wt) return { ...target, removed: false, outcome: "not a worktree of this repository" };
+    const { worktrees, scan } = snapshot(ctx);
+    const found = worktrees.find((item) => item.real === target.path);
+    if (!found) return { ...target, removed: false, outcome: "not a worktree of this repository" };
+    const wt = assess(found, ctx, scan);
     if (wt.head !== target.head) return { ...target, removed: false, outcome: `head moved to ${wt.head}; re-run the report` };
     if (!REMOVABLE.has(wt.class)) return { ...target, removed: false, outcome: `kept: ${wt.class} (${wt.reason})` };
-    const result = git(report.repository, "worktree", "remove", wt.path);
-    const listed = listWorktrees(report.repository).some((item) => item.real === wt.real);
+    const result = git(ctx.commonDir, "worktree", "remove", wt.path);
+    const listed = listWorktrees(ctx.commonDir).some((item) => item.real === wt.real);
     if (!result.ok || listed || existsSync(wt.path)) return { ...target, removed: false, outcome: `git refused: ${result.err || "still listed"}` };
     if (wt.recordFile) rmSync(wt.recordFile, { force: true });
     const env = wt.ignoredEnv.length ? `; deleted ignored env files ${wt.ignoredEnv.join(", ")}` : "";
@@ -548,10 +565,13 @@ async function selfTest() {
     recordAdd(busy, "process", [`pid=${child.pid}`, "label=sleeper"]);
     const corrupt = add("corrupt");
     writeFileSync(worktreeIdentity(corrupt).file, "{");
+    const named = add("primary");
+    check(worktreeIdentity(named).file !== worktreeIdentity(repo).file, "a worktree named primary shares the primary record");
     const gone = add("gone");
     const alsoGone = add("also-gone");
-    rmSync(gone, { recursive: true, force: true });
-    rmSync(alsoGone, { recursive: true, force: true });
+    const goneHeld = add("gone-held");
+    recordAdd(goneHeld, "simulator", ["udid=SIM", "name=feat/gone-held", "platform=ios", "ownership=owned"]);
+    for (const path of [gone, alsoGone, goneHeld]) rmSync(path, { recursive: true, force: true });
 
     const pr = (number, head, base) => ({ number, state: "MERGED", baseRefName: base, headRefName: "", headRefOid: head });
     const prs = { ...noPrs(null), available: true };
@@ -562,12 +582,12 @@ async function selfTest() {
     const classOf = (path) => report.worktrees.find((wt) => wt.real === canonical(path))?.class;
     const expected = {
       [repo]: "primary", [merged]: "merged-clean", [dirty]: "dirty", [unmerged]: "unmerged", [squashed]: "merged-clean",
-      [stacked]: "unmerged", [managed]: "app-managed", [moved]: "in-use", [busy]: "in-use", [corrupt]: "broken", [gone]: "prunable",
+      [stacked]: "unmerged", [managed]: "app-managed", [moved]: "in-use", [busy]: "in-use", [corrupt]: "broken", [gone]: "prunable", [goneHeld]: "in-use", [named]: "merged-clean",
     };
     for (const [path, name] of Object.entries(expected)) check(classOf(path) === name, `${basename(path)} is ${classOf(path)}, expected ${name}`);
     const busyEntry = report.worktrees.find((wt) => wt.real === busy);
     check(busyEntry.processes.some((p) => p.pid === child.pid && p.recorded), "recorded process not matched by start time");
-    check(toJson(report).summary["merged-clean"] === 2, "summary counts merged-clean");
+    check(toJson(report).summary["merged-clean"] === 3, "summary counts merged-clean");
 
     recordRelease(moved, "session", "qa");
     check(unreleased(readRecord(worktreeIdentity(moved).file)).length === 0, "release clears the session");
@@ -575,16 +595,17 @@ async function selfTest() {
     const headOf = (path) => gitOut(path, "rev-parse", "HEAD");
     const results = await remove([
       `${merged}=${headOf(merged)}`, `${dirty}=${headOf(dirty)}`, `${squashed}=${"0".repeat(40)}`,
-      `${moved}=${headOf(moved)}`, `${gone}=${report.worktrees.find((wt) => wt.real === gone).head}`,
+      `${moved}=${headOf(moved)}`, ...[gone, goneHeld].map((path) => `${path}=${report.worktrees.find((wt) => wt.real === path).head}`),
     ], options);
     const outcome = (path) => results.find((item) => item.path === path);
     check(outcome(merged).removed && !existsSync(merged), `merged: ${outcome(merged).outcome}`);
     check(!outcome(dirty).removed && outcome(dirty).outcome.startsWith("kept: dirty"), `dirty: ${outcome(dirty).outcome}`);
     check(outcome(squashed).outcome.startsWith("head moved"), `squashed: ${outcome(squashed).outcome}`);
-    check(outcome(moved).removed && !existsSync(join(repo, ".git", "jstack", "resources", "recorded.json")), `moved: ${outcome(moved).outcome}`);
+    check(outcome(moved).removed && !existsSync(join(repo, ".git", "jstack", "resources", "worktree-recorded.json")), `moved: ${outcome(moved).outcome}`);
     const left = listWorktrees(commonDirOf(repo)).map((wt) => wt.real);
     check(outcome(gone).removed && !left.includes(gone), `gone: ${outcome(gone).outcome}`);
     check(left.includes(alsoGone), "remove must not prune worktrees it was not given");
+    check(!outcome(goneHeld).removed && existsSync(report.worktrees.find((wt) => wt.real === goneHeld).recordFile), `gone-held: ${outcome(goneHeld).outcome}`);
     console.log("sweep self-test passed");
   } finally {
     child?.kill();
