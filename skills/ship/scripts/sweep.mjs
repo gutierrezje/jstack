@@ -18,7 +18,7 @@ const USAGE = `Usage:
   sweep.mjs remove <path>=<head>... [--repo <path>] [--remote <name>] [--no-gh]
   sweep.mjs record show|path [--worktree <path>]
   sweep.mjs record add <kind> key=value... [--worktree <path>] [--task <id>]
-  sweep.mjs record release <kind> <id> [--worktree <path>]
+  sweep.mjs record release <kind> <id> [--worktree <path>] [--repo <path>]
   sweep.mjs --self-test
 
 Kinds: session (multiplexer=tmux|zellij|herdr name= [socket=]), process (pid= [label=]),
@@ -96,7 +96,15 @@ function recordFile(commonDir, id) {
   return join(commonDir, "jstack", "resources", `${id}.json`);
 }
 
-function worktreeIdentity(path) {
+// A worktree whose directory is gone resolves through Git's admin mapping, so
+// its record can still be released.
+function worktreeIdentity(path, repo = process.cwd()) {
+  if (!existsSync(path)) {
+    const commonDir = commonDirOf(repo);
+    const wt = listWorktrees(commonDir).find((item) => item.real === canonical(path));
+    if (!wt?.id) throw new Error(`${path} is not a worktree of ${commonDir}`);
+    return { root: wt.real, commonDir, file: recordFile(commonDir, wt.id) };
+  }
   const root = canonical(gitOut(path, "rev-parse", "--show-toplevel"));
   const commonDir = commonDirOf(root);
   const gitDir = canonical(resolve(root, gitOut(root, "rev-parse", "--git-dir")));
@@ -185,8 +193,8 @@ function recordAdd(path, kind, pairs, task) {
   return file;
 }
 
-function recordRelease(path, kind, id) {
-  const { file } = worktreeIdentity(path);
+function recordRelease(path, kind, id, repo) {
+  const { file } = worktreeIdentity(path, repo);
   withLock(file, (record) => {
     const matches = (record?.resources ?? []).filter((item) => !item.released && item.kind === kind && item.id === String(id));
     if (matches.length === 0) throw new Error(`no unreleased ${kind} ${id} in ${file}`);
@@ -606,6 +614,9 @@ async function selfTest() {
     check(outcome(gone).removed && !left.includes(gone), `gone: ${outcome(gone).outcome}`);
     check(left.includes(alsoGone), "remove must not prune worktrees it was not given");
     check(!outcome(goneHeld).removed && existsSync(report.worktrees.find((wt) => wt.real === goneHeld).recordFile), `gone-held: ${outcome(goneHeld).outcome}`);
+    recordRelease(goneHeld, "simulator", "SIM", repo);
+    const [released] = await remove([`${goneHeld}=${outcome(goneHeld).head}`], options);
+    check(released.removed, `gone-held after release: ${released.outcome}`);
     console.log("sweep self-test passed");
   } finally {
     child?.kill();
@@ -650,12 +661,12 @@ async function main() {
   }
   if (command === "record") {
     const [action, kind, ...args] = rest;
-    if (action === "path") return console.log(worktreeIdentity(options.worktree).file);
-    if (action === "show") return console.log(JSON.stringify(readRecord(worktreeIdentity(options.worktree).file), null, 2));
+    if (action === "path") return console.log(worktreeIdentity(options.worktree, options.repo).file);
+    if (action === "show") return console.log(JSON.stringify(readRecord(worktreeIdentity(options.worktree, options.repo).file), null, 2));
     if (action === "add") return console.log(recordAdd(options.worktree, kind, args, options.task));
     if (action === "release") {
       if (!kind || args.length !== 1) throw new Error("record release needs <kind> <id>");
-      return console.log(recordRelease(options.worktree, kind, args[0]));
+      return console.log(recordRelease(options.worktree, kind, args[0], options.repo));
     }
   }
   throw new Error(`unknown command\n${USAGE}`);
