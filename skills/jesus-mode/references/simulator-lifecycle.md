@@ -17,12 +17,17 @@ as its name; add a suffix only to resolve a collision. Record both the actual
 branch and the final name.
 
 Reuse the project's verifier run manifest or receipt for lifecycle state. When
-none exists, save a minimal task handoff that persists across resume and is
-accessible to the shipping session;
-do not create a separate ship receipt. Record the repository, checkout, branch,
-creator task or run, authoritative simulator UDID, name, platform, creation
-observation, owned or borrowed status, applicable cleanup authority, and evidence
-locations. A borrowed simulator is never a deletion target. Carry this state into
+none exists, record the simulator in the checkout's resource record, which
+persists across resume and is readable by the shipping session; do not create a
+separate ship receipt. `<skills-dir>` is the parent of the `jesus-mode` skill
+directory.
+
+```bash
+node <skills-dir>/ship/scripts/sweep.mjs record add simulator udid=<udid> name=<name> platform=ios ownership=owned authority="<cleanup authority>"
+```
+
+The record adds the repository, checkout, branch, and creating task (`--task`).
+Keep the creation observation and evidence locations with the task's evidence. A borrowed simulator is never a deletion target. Carry this state into
 setup handoff, delegation, and resumed shipping; conversation history alone is
 insufficient when ownership cannot be reconstructed.
 
@@ -39,8 +44,10 @@ target, finish dependent checks, and release owned processes and simulator
 resources. Shut down and delete only the recorded, authorized, unused disposable
 simulator through the platform's supported tools or project adapter. Never use
 name matching, bulk deletion, or shutdown of shared simulators as cleanup.
-Read the simulator inventory back and verify the UDID is absent; update the
-existing lifecycle state with removal or retention and its evidence.
+Read the simulator inventory back and verify the UDID is absent, then run
+`sweep.mjs record release simulator <udid>`. Release a borrowed simulator's
+entry once the task stops using it. Leave a retained owned simulator unreleased
+and report why.
 
 Account for every scoped simulator as verified removed or retained with a reason.
 Full cleanup requires verified removal of every eligible owned simulator. An

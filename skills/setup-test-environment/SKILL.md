@@ -82,6 +82,21 @@ inside the multiplexer instead of hidden execution sessions. Preserve required
 environment selection and use the current checkout as each pane's working
 directory.
 
+Record what this setup owns in the checkout's resource record with
+[sweep.mjs](../ship/scripts/sweep.mjs), run from the checkout. `<skills-dir>`
+is the parent of this skill's directory.
+
+```bash
+node <skills-dir>/ship/scripts/sweep.mjs record add session multiplexer=tmux name="$qa_session"
+node <skills-dir>/ship/scripts/sweep.mjs record add backend stateDir=<dir> ports=<port>,<port>
+node <skills-dir>/ship/scripts/sweep.mjs record add process pid=<pid> label=<purpose>
+```
+
+Record the session or workspace you created, each local backend's state
+directory and ports, and the PID of any process that runs outside a pane, such
+as a helper a pane command starts in the background. The record lives in the
+shared Git folder, so every worktree, resumed session, and cleanup can read it.
+
 Use a UI-control skill to open or inspect an interactive client when available.
 If UI control blocks terminal applications, use the multiplexer CLI and leave
 the user one attach command. Respect the block rather than bypassing it.
@@ -115,8 +130,8 @@ Leave recording duration and journey proof to the project verifier.
 
 Lead with the exact attach command. Then report the workspace map, code identity,
 ready and failed components, intentionally omitted components, shared service
-target, how processes persist or stop after detaching, and that step 7 tears the
-environment down.
+target, how processes persist or stop after detaching, the resource record path
+from `sweep.mjs record path`, and that step 7 tears the environment down.
 
 Complete this step when the user can run one command and see every required
 live process, and each process is either verified ready or visibly blocked with
@@ -136,8 +151,10 @@ processes running.
   this checkout.
 - Release owned simulators through the
   [simulator lifecycle](../jesus-mode/references/simulator-lifecycle.md#release-owned-resources).
+- Release each stopped entry with `sweep.mjs record release <kind> <id>`.
 - Read back the multiplexer's session list, the expected ports, and processes
-  whose working directory is inside the checkout.
+  whose working directory is inside the checkout. `sweep.mjs record show` and
+  the sweep report both list what is still held.
 
 Complete this step when nothing this setup started is still running, or each
 survivor is reported with its PID, command, and reason.
