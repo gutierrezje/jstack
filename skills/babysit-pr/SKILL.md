@@ -41,6 +41,9 @@ Track repairs, reviews, QA, and verification using the
 [model contributions contract](../open-pr/SKILL.md#model-contributions).
 Before issuing a verdict, refresh the PR's model contributions record when body
 edits are authorized; otherwise include the proposed update in the handoff.
+Handle follow-ups the same way: add work found outside the PR's scope to its
+[Follow-ups](../open-pr/SKILL.md#pr-body-contract) section, or list it in the
+handoff.
 
 ## Workflow
 

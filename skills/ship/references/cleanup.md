@@ -34,7 +34,9 @@ work before removing its last ref or checkout.
 ## Remove and read back
 
 Preserve needed failure evidence and recovery material outside removal targets.
-Stop only task-owned processes. Prefer the app's managed worktree archive API for
+Stop only task-owned processes; for an environment the task set up, run
+[Tear down](../../setup-test-environment/SKILL.md#7-tear-down-when-testing-ends).
+Prefer the app's managed worktree archive API for
 attached managed checkouts; retain needed ignored files separately because archive
 snapshots may exclude them. Use ordinary Git worktree removal for clean,
 unmanaged targets. Within authorized cleanup, preserve dirty and unclassified

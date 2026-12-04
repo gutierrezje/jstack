@@ -115,8 +115,29 @@ Leave recording duration and journey proof to the project verifier.
 
 Lead with the exact attach command. Then report the workspace map, code identity,
 ready and failed components, intentionally omitted components, shared service
-target, and how processes persist or stop after detaching.
+target, how processes persist or stop after detaching, and that step 7 tears the
+environment down.
 
-Completion means the user can run one command and see every required live
-process, and each process is either verified ready or visibly blocked with an
-actionable error.
+Complete this step when the user can run one command and see every required
+live process, and each process is either verified ready or visibly blocked with
+an actionable error.
+
+### 7. Tear down when testing ends
+
+Run this when the user ends testing, or when the workflow that asked for the
+environment ends, such as QA or [ship cleanup](../ship/references/cleanup.md).
+Stop only what this setup started; leave reused, pre-existing, and shared
+processes running.
+
+- Stop each started process in its pane, then close the session or workspace
+  this setup created with the [multiplexer's tear-down command](references/multiplexers.md#tear-down).
+- Look for processes this setup started that outlived their pane, such as a
+  local backend helper reparented to the system. Stop each one you can trace to
+  this checkout.
+- Release owned simulators through the
+  [simulator lifecycle](../jesus-mode/references/simulator-lifecycle.md#release-owned-resources).
+- Read back the multiplexer's session list, the expected ports, and processes
+  whose working directory is inside the checkout.
+
+Complete this step when nothing this setup started is still running, or each
+survivor is reported with its PID, command, and reason.
