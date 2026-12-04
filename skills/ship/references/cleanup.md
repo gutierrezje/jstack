@@ -12,8 +12,13 @@ finish the selected merge and release verification before cleanup. For
 cleanup-only, establish the existing delivery result or authorized recoverable
 retention first.
 
-Enumerate worktrees through Git and managed attachments through the app's artifact
-tools when available. Restrict cleanup to the requested worktrees, local branches,
+Enumerate worktrees with [sweep.mjs](../scripts/sweep.mjs), which reports by
+default: it classifies every worktree, lists the processes inside each one and
+what its resource record still holds, and names merged app-managed checkouts to
+archive in the app. Its `merged-clean` class meets the integration proof below
+only by head identity: the head is on the default branch or is a merged PR's
+head. Enumerate managed attachments through the app's artifact tools when
+available. Restrict cleanup to the requested worktrees, local branches,
 remote branches, task-owned disposable simulators, and task-owned disposable
 files. Broader disk reclamation uses
 the [worktree-cleanup playbook](../../jesus-mode/playbooks/worktree-cleanup.md).
@@ -34,12 +39,18 @@ work before removing its last ref or checkout.
 ## Remove and read back
 
 Preserve needed failure evidence and recovery material outside removal targets.
-Stop only task-owned processes; for an environment the task set up, run
-[Tear down](../../setup-test-environment/SKILL.md#7-tear-down-when-testing-ends).
+Stop only task-owned processes: for an environment the task set up, run
+[Tear down](../../setup-test-environment/SKILL.md#7-tear-down-when-testing-ends),
+which stops and releases what the worktree's resource record lists.
 Prefer the app's managed worktree archive API for
 attached managed checkouts; retain needed ignored files separately because archive
-snapshots may exclude them. Use ordinary Git worktree removal for clean,
-unmanaged targets. Within authorized cleanup, preserve dirty and unclassified
+snapshots may exclude them. Remove clean, unmanaged targets with
+`sweep.mjs remove <path>=<head>...`. It re-checks each target's head and class
+immediately before plain `git worktree remove`, refuses anything not
+`merged-clean` or `prunable`, reads the worktree list back, and deletes the
+removed worktree's resource record. It refuses every target when the process
+scan fails. Git deletes ignored files with the worktree, so
+first preserve any the report lists, such as environment files. Within authorized cleanup, preserve dirty and unclassified
 files in persistent app recovery storage or a named task-owned recovery directory
 outside removal targets, together with the source identity and restoration steps.
 Use storage retained across sessions for unique work. Verify the saved contents

@@ -50,3 +50,5 @@ python3 ~/.codex/skills/.system/plugin-creator/scripts/validate_plugin.py .
 ```
 
 When the system validators are unavailable, `node scripts/validate.mjs` remains the portable minimum check.
+
+When you change `skills/ship/scripts/sweep.mjs`, also run `node skills/ship/scripts/sweep.mjs --self-test`. Like `check-plan.mjs --self-test`, it is an inline self-check that builds and deletes a disposable repository, the one allowed exception to keeping tests off `main`.
