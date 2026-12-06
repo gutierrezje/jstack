@@ -66,8 +66,8 @@ not change sandbox, network, managed-policy, or approval requirements.
 
 On Claude Code, apply [claude-compatibility.md](claude-compatibility.md) to this section first; on Antigravity, apply [antigravity-compatibility.md](antigravity-compatibility.md) first.
 
-- Use the GitHub CLI or an installed GitHub/Codex plugin for PR and issue operations, with the native browser attachment-upload exception below. Use `gh api` when the high-level CLI lacks a required field or thread-aware operation.
-- Use UI control against the product under test and to capture screenshots. The signed-in GitHub attachment picker may also upload evidence; keep PR creation, body updates, readback, checks, review state, and lifecycle changes in the CLI or plugin.
+- When the host or an installed GitHub/Codex plugin lists PR, issue, or CI tools, use them for every operation they support. Use the GitHub CLI for the operations they lack, such as attachment uploads or `body_html` readback, with the native browser attachment-upload exception below. Use `gh api` when the high-level CLI lacks a required field or thread-aware operation.
+- Use UI control against the product under test and to capture screenshots. The signed-in GitHub attachment picker may also upload evidence; keep PR creation, body updates, readback, checks, review state, and lifecycle changes in the host tools, plugin, or CLI.
 - Publish PR screenshots as native GitHub attachments and embed the returned
   URLs in the description with captioned images, one image per block or table cell:
   `![State being demonstrated](https://github.com/user-attachments/assets/<asset-id>)`.

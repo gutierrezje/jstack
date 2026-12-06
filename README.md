@@ -83,6 +83,13 @@ are namespaced, so `$arena` becomes `/jstack:arena`. Claude Code reads the same
 and runtime differences live in the
 [Claude Code compatibility overlay](skills/jesus-mode/references/claude-compatibility.md).
 
+### T3 Code
+
+T3 Code runs Claude Code and Codex sessions, and it uses the Jstack plugin you
+installed for each provider. Mention skills in T3's composer as `$jstack:<name>`.
+The [T3 Code compatibility overlay](skills/jesus-mode/references/t3-code-compatibility.md)
+maps Jstack's delegation, PR, and evidence steps to T3's tools.
+
 ### Antigravity
 
 Install from a local checkout (or repository URL) using the Antigravity CLI:
