@@ -16,6 +16,7 @@ Jstack is a Codex, Claude Code, and Antigravity plugin containing portable agent
 - `skills/jesus-mode/references/codex-compatibility.md`: mappings from upstream Cursor concepts to Codex behavior.
 - `skills/jesus-mode/references/claude-compatibility.md`: Claude Code overrides layered on the Codex contract. Put Claude-specific behavior here, not in individual skills.
 - `skills/jesus-mode/references/antigravity-compatibility.md`: Antigravity overrides layered on the Codex contract. Put Antigravity-specific behavior here, not in individual skills.
+- `skills/jesus-mode/references/t3-code-compatibility.md`: T3 Code harness overrides layered on the Claude Code or Codex overlay. Put T3-specific behavior here.
 - `scripts/validate.mjs`: repository-level structural and link checks.
 - Tests, fixtures, and eval corpora never live on `main`, because every file there ships in each install. See [Statechart](#statechart) for the one suite Jstack runs.
 

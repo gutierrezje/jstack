@@ -65,6 +65,7 @@ continue independent work; keep it visible until resolved.
 
 - On Claude Code, read [claude-compatibility.md](references/claude-compatibility.md) before any other reference; it overrides codex-compatibility.md, including sections reached through anchored links.
 - On Antigravity, read [antigravity-compatibility.md](references/antigravity-compatibility.md) before any other reference; it overrides codex-compatibility.md, including sections reached through anchored links.
+- Under T3 Code, shown by a `T3 Code orchestration` section in your instructions, read [t3-code-compatibility.md](references/t3-code-compatibility.md) right after your provider overlay. It overrides both.
 - For executable code changes or PR work, read and follow [diffowl.md](references/diffowl.md). Preserve cumulative review coverage and avoid duplicate reviews.
 - Before any PR create or edit, read [$open-pr](../open-pr/SKILL.md). Use [$babysit-pr](../babysit-pr/SKILL.md) when the user asks to babysit, shepherd, or finish a PR. Those skills retain their authorization and completion requirements.
 - When the user asks to merge, release, deploy, close or reconcile issues after delivery, or clean up branches or worktrees, use [$ship](../ship/SKILL.md) for the selected phases and their evidence.
