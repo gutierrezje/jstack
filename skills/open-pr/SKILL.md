@@ -96,9 +96,23 @@ review-thread triage, and waiting for checks to converge belong to
 ## PR body contract
 
 Lead with the problem. Write for a reviewer who has the diff open: the body
-carries what the diff cannot show. Aim for 250–400 words, and count them before
-publishing. Spend words past 400 only on evidence tables, eval results, or
-before-and-after captures; trim What and How first.
+carries what the diff cannot show. Size the body to the change, not to a word
+count. A one-line fix may need three sentences; a new subsystem may need every
+section below. Before publishing, read the body as that reviewer and cut each
+sentence that does not help them understand, trust, or merge the change:
+
+- anything the diff or file list already shows, such as a list of what a new
+  file covers
+- process history, such as review rounds, rebases, and resolved follow-ups,
+  unless it changes what was verified
+- a fact another section already states, such as a QA journey that repeats a
+  device check
+
+Never cut evidence, gaps, or risks to make the body shorter. Instead, layer a
+large body so it stays easy to take in. Why and the first lines of Evidence
+tell the reviewer the problem, the result, how it was verified, and what is
+not. Per-test lists, per-journey QA steps, mutant or measurement tables, and
+long logs go below that summary in a collapsed `<details>` block or a link.
 
 ```markdown
 ## Why
