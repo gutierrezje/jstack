@@ -7,7 +7,8 @@ Jstack is a Codex, Claude Code, and Antigravity plugin containing portable agent
 - `.codex-plugin/plugin.json`: Codex plugin metadata.
 - `.claude-plugin/plugin.json` and `marketplace.json`: Claude Code plugin and marketplace metadata. Keep the name in sync with the Codex manifest. Leave `version` out of the Claude manifest so Claude Code updates on every commit.
 - `.antigravity-plugin/plugin.json`: Antigravity plugin metadata. Keep the name in sync with the Codex manifest.
-- `rules/AGENTS.md`: Antigravity always-on plugin rule steering sessions to `jesus-mode`, the Antigravity compatibility overlay, and quota-aware routing.
+- `rules/AGENTS.md`: Antigravity always-on plugin rule steering sessions to `jesus-mode`, the Antigravity compatibility overlay, and unconditional quota-aware routing.
+- `hooks.json`: Antigravity lifecycle hooks (`SessionStart` injects `# Antigravity routes` from `routes.md`; `PreToolUse` blocks forbidden Carbon/Argon models). Keep Claude Code's hook manifest at `hooks/hooks.json`.
 - `skills/<name>/SKILL.md`: one skill per directory.
 - `skills/<name>/agents/openai.yaml`: user-facing metadata for each skill. When it sets `allow_implicit_invocation: false`, also set `disable-model-invocation: true` in the skill's frontmatter for Claude Code and Antigravity.
 - `skills/jesus-mode/references/principles/`: engineering principles as guides, reached through `principles-index.md`. Keep principles out of `skills/` so they never compete for skill discovery.
