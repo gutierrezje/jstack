@@ -64,8 +64,9 @@ checkout as a local plugin source. The manifest is at
 service.
 
 If you only want the skills, copy the directories under `skills/` into
-`~/.codex/skills/`. Keep their names unchanged because some skills link to files
-in neighboring directories.
+`~/.agents/skills/`, which Codex, Antigravity, Pi, and Cursor all read. Claude
+Code reads `~/.claude/skills/` instead. Keep the directory names unchanged
+because some skills link to files in neighboring directories.
 
 ### Claude Code
 
@@ -107,6 +108,25 @@ or `/arena`). Tier names map across Gemini 4 (`Neon`, `Hydrogen`) and Claude
 — excluding Carbon and Argon and balancing load across both quota pools — and
 runtime differences live in the
 [Antigravity compatibility overlay](skills/jesus-mode/references/antigravity-compatibility.md).
+
+### Full setup
+
+The plugin is all you need to start. These tools are separate installs that
+complete the workflow:
+
+- [DiffOwl](https://github.com/gutierrezje/diffowl) records model-review
+  coverage for `$jesus-mode`, `$babysit-pr`, and `$ship`. Without it, Jstack
+  records the coverage gap and keeps readiness verdicts `INCONCLUSIVE`.
+- The [GitHub CLI](https://cli.github.com) (`gh`) handles PR, issue, CI, and
+  attachment operations that your host's GitHub tools do not cover.
+- The [Codex CLI](https://github.com/openai/codex) runs `codex review` as a
+  cross-model second opinion. It sends source to the provider Codex is
+  configured for, so Jstack runs it only with your authorization.
+- Java 21 and a pinned TLC jar run `$statechart`. See its skill for setup.
+- Companion skills such as `skill-creator` and
+  [Cursor Team Kit](https://github.com/cursor/plugins/tree/main/cursor-team-kit)
+  are used when installed. Each has a fallback, listed in
+  [Companion skills](skills/jesus-mode/references/codex-compatibility.md#companion-skills).
 
 ## Use
 

@@ -6,9 +6,8 @@ On Antigravity (App, CLI `agy`, or IDE), apply the [Codex compatibility contract
 
 - Read `$name` and `$jstack:<name>` as the Jstack skill `name`. Invoke it with `/<name>` or read its `SKILL.md` through the relative link.
 - Skills marked `disable-model-invocation: true` run only when the user invokes them via `/<name>` or another active skill links them explicitly.
-- Strip Cursor plugin prefixes (`$cursor-team-kit:<name>` → installed `<name>` skill, such as `workflow-from-chats`, `control-ui`, or `control-cli`; fall back to the native Antigravity tools below when absent).
-- Replace `$humanizer` with Jstack's `unslop` skill when no standalone `humanizer` skill is installed.
-- Replace `$skill-creator` and `$writing-for-agents` with an installed skill-authoring skill when available; otherwise follow the writing-for-agents rules in this repository's `AGENTS.md`.
+- Strip Cursor plugin prefixes (`$cursor-team-kit:<name>` → installed `<name>` skill, such as `workflow-from-chats`, `control-ui`, or `control-cli`). When one is absent, use the native Antigravity tools below or the [companion skill fallbacks](codex-compatibility.md#companion-skills).
+- Replace `$skill-creator` with an installed skill-authoring skill when available; otherwise use its [companion skill fallback](codex-compatibility.md#companion-skills).
 - Map Codex global skill paths (`~/.codex/skills`) to `~/.gemini/config/skills/` (or `~/.agents/skills/` when used locally) when discovering, creating, or updating global skills.
 
 ## Model exclusions and delegation
