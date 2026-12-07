@@ -16,3 +16,11 @@ The `statechart` skill was adapted from pstack at
 not change those paths between that commit and the baseline above. Exact source
 hashes and adaptation notes are recorded in
 [statechart provenance](skills/statechart/UPSTREAM.json).
+
+The [writing-for-agents guide](skills/jesus-mode/references/writing-for-agents.md)
+and [skill mechanics guide](skills/jesus-mode/references/skill-mechanics.md) are
+adapted from `skills/productivity/writing-for-agents` in
+[mattpocock/skills](https://github.com/mattpocock/skills) at
+`321658273cb1d20b76026717d027d505790106d4`, Copyright (c) 2026 Matt Pocock, under
+the MIT License. Jstack converted the skill into guides, prefers `AGENTS.md` over
+`CLAUDE.md`, and adds its own invocation-parity note.

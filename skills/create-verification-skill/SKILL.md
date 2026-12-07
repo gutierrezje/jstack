@@ -20,7 +20,7 @@ Read and follow the [project verification contract](../jesus-mode/references/ver
    driver. Reuse an existing environment-setup skill instead of copying its
    process-management instructions.
 4. Create each project-local `.agents/skills/verify-<surface>/` skill with
-   `$skill-creator` and `$writing-for-agents`.
+   `$skill-creator` and the [writing-for-agents guide](../jesus-mode/references/writing-for-agents.md).
 5. Drive the first path manually to learn the real sequence. When repeated
    project-specific setup, control, observation, or cleanup remains, build the
    smallest executable adapter that satisfies the shared contract. Test it
