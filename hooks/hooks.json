@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo 'Jstack: for issue work, bug fixes, features, investigations, or PR work, load the jstack:jesus-mode skill before starting.'"
+            "command": "echo 'For any code change beyond a tiny mechanical edit, load jstack:jesus-mode before investigating, planning, or editing. This includes follow-up requests. Also load it for investigations, issue triage, and PR work.'"
           }
         ]
       }

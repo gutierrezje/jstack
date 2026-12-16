@@ -63,6 +63,17 @@ checkout as a local plugin source. The manifest is at
 `.codex-plugin/plugin.json`. Jstack does not require a build step or an external
 service.
 
+Codex runs Jstack's [startup reminder](hooks/hooks.json) only after you review
+and trust the hook. To make Jesus mode your default across projects without
+relying on hooks, add the following rule to `~/.codex/AGENTS.md`.
+
+```markdown
+When a request or follow-up calls for a code change, read and follow
+`$jstack:jesus-mode` before investigating, planning, or editing. This
+includes features, bug fixes, refactors, and tests. Skip only tiny
+mechanical edits such as typo fixes and local renames.
+```
+
 If you only want the skills, copy the directories under `skills/` into
 `~/.codex/skills/`. Keep their names unchanged because some skills link to files
 in neighboring directories.
