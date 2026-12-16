@@ -27,8 +27,22 @@ This contract overrides Cursor-specific mechanics retained in the ported pstack 
 - Replace `TodoWrite` with `update_plan` only for work that benefits from a visible multi-step plan.
 - Replace `AskQuestion` with `request_user_input` when available and appropriate; otherwise ask directly only when a material choice or authorization is genuinely required.
 - Replace Cursor `/loop` with Codex recurring automation only when the user requested monitoring or a recurring run. Use bounded agent waits for child completion.
-- Replace Cursor's `create-skill` with `$skill-creator` and `$writing-for-agents`.
+- Replace Cursor's `create-skill` with `$skill-creator` and the [writing-for-agents guide](writing-for-agents.md).
 - Use available Codex GitHub, CI, UI-control, CLI-control, deslop, humanizer, and verification skills instead of assuming Cursor built-ins or Bugbot.
+
+## Companion skills
+
+Jstack names a few skills it does not ship. Use each one when it is installed; otherwise use the fallback.
+
+| Reference | Source | Fallback when absent |
+| --- | --- | --- |
+| `$skill-creator` | Bundled with Codex; Anthropic's `skill-creator` on Claude Code | Follow the [writing-for-agents guide](writing-for-agents.md), [skill mechanics](skill-mechanics.md), and the target repository's skill layout |
+| `$cursor-team-kit:control-ui` | [Cursor Team Kit](https://github.com/cursor/plugins/tree/main/cursor-team-kit) | Drive the UI with the runtime's browser, Chrome, or computer-use tools, or the project's own UI driver |
+| `$cursor-team-kit:control-cli` | Cursor Team Kit | Run the CLI in a terminal multiplexer or a scripted shell session and capture its output |
+| `$cursor-team-kit:workflow-from-chats` | Cursor Team Kit | Mine only the current task and examples the user provides |
+| `$humanizer` | Any installed humanizer skill | [$unslop](../../unslop/SKILL.md) |
+
+Report which path ran when a fallback replaces a companion skill.
 - Treat retained references to pstack's `bootstrap.ts`, `orch`, `watch-pr`, and `worktree-audit.sh` as design context only. Those Cursor/Bun/Graphite executables are intentionally not installed in this Codex port; use native Codex task, GitHub, CI, and filesystem tools instead.
 
 ## Review authorization

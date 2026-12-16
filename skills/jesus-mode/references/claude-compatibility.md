@@ -6,7 +6,8 @@ On Claude Code, apply the [Codex compatibility contract](codex-compatibility.md)
 
 - Read `$name` as the Jstack skill `name`. Invoke it with the `Skill` tool or as `/jstack:name`; otherwise read its `SKILL.md` through the relative link.
 - Skills marked `disable-model-invocation: true` run only when the user invokes them or another skill links them explicitly.
-- Replace `$skill-creator` and `$writing-for-agents` with the installed `skill-creator` skill when available. Otherwise follow the writing-for-agents rules in this repository's `AGENTS.md`.
+- Replace `$skill-creator` with the installed `skill-creator` skill when available; otherwise use its [companion skill fallback](codex-compatibility.md#companion-skills).
+- Read `$cursor-team-kit:<name>` as the installed `cursor-team-kit:<name>` or `<name>` skill. When it is absent, use its [companion skill fallback](codex-compatibility.md#companion-skills).
 
 ## Delegation
 
