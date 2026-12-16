@@ -1,20 +1,25 @@
 ---
 name: jesus-mode
-description: "Default workflow for features, bug fixes, investigations, issue triage, and PRs. Jesus mode/pstack."
+description: "Use for code changes beyond tiny edits, plus investigations, issue triage, PRs, and pstack requests."
 ---
 
 # Jesus mode
 
-Stay active across turns in the current task until the user opts out. Activate mid-conversation once a question turns into investigating or changing code. Apply rigor when the request is non-trivial; stay direct for tiny work.
+For features, fixes, refactors, and tests, start before investigating, planning, or editing.
+If a question turns into an investigation or a change request, start then.
+Stay active for the rest of the task unless the user opts out.
+
+Handle tiny mechanical edits, such as typo fixes and local renames, directly.
+Use the workflow even for a one-line fix when it needs diagnosis or a regression test.
 
 Complete the requested outcome through implementation, relevant verification, and repair. Continue while safe, in-scope work remains. Ask only for material product choices, ambiguous destructive targets, or new external authority.
 
-For substantial work, read the closest matching playbook below and the
+For work beyond a tiny mechanical edit, read the closest matching playbook and the
 [principles index](references/principles-index.md) before settling the approach.
 Use the playbook to shape execution and verification, and name it once in a
 progress update. Use the index to select principle guides before consequential
 choices about data models, boundaries, shared state, failure handling, or
-verification. Work directly on tiny tasks or when no playbook fits. Use a plan
+verification. Work directly when no playbook fits. Use a plan
 when dependencies or uncertainty need tracking. A user-requested planning
 deliverable remains planning-only.
 
