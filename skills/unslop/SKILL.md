@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: "Edit prose to remove AI writing patterns when polishing text or asked to make it sound natural."
+description: "Polish technical prose, documentation, and PR descriptions to remove AI writing patterns."
 ---
 
 # Unslop

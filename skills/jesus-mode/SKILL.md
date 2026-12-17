@@ -78,7 +78,7 @@ continue independent work; keep it visible until resolved.
 - Read the relevant [codex-compatibility.md](references/codex-compatibility.md) section when using ported Cursor mechanics, GitHub operations, or task history.
 - Use [related task context](references/codex-compatibility.md#related-task-context) when the user refers to prior work or a missing earlier decision affects the task.
 - Before reporting or acting on measured performance, follow [benchmark-checklist.md](references/benchmark-checklist.md). Keep correctness and completed-work counts with the timing evidence.
-- Write plainly: lead with the result, use concrete verbs, and omit filler. Use [$unslop](../unslop/SKILL.md) for a prose-editing pass. For docs, RFCs, readmes, PR descriptions, or commit messages, follow [technical-writing.md](references/technical-writing.md).
+- Write plainly. Lead with the result, use concrete verbs, and omit filler. Use [$prose](../prose/SKILL.md) for posts, emails, and messages in the author's voice. For docs, RFCs, readmes, PR descriptions, or commit messages, follow [technical-writing.md](references/technical-writing.md) and edit with [$unslop](../unslop/SKILL.md).
 
 ## Playbooks
 

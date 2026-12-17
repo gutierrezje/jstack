@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prose"
+  short_description: "Draft and edit posts and messages in your voice"
+  default_prompt: "Use $prose to turn these notes into a post in my voice."

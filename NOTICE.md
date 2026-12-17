@@ -16,3 +16,7 @@ The `statechart` skill was adapted from pstack at
 not change those paths between that commit and the baseline above. Exact source
 hashes and adaptation notes are recorded in
 [statechart provenance](skills/statechart/UPSTREAM.json).
+
+The [Prose skill](skills/prose/SKILL.md) adapts voice matching and editing
+guidance from [Humanizer](https://github.com/blader/humanizer) version 2.9.1,
+Copyright (c) 2025 Siqi Chen, under the [MIT License](LICENSE).

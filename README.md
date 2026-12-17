@@ -33,6 +33,10 @@ subtitled video. [$in-your-own-words](skills/in-your-own-words/SKILL.md) restate
 your goal before work starts, and [$sharpen](skills/sharpen/SKILL.md) makes a task
 deeper before it is handed off.
 
+Use [$prose](skills/prose/SKILL.md) to turn notes into posts or rewrite a message
+in your voice. Give it a sample of your writing if you have one. For technical
+editing, use [$unslop](skills/unslop/SKILL.md).
+
 Use the explicitly invoked [$statechart](skills/statechart/SKILL.md) to check a finite
 TLA+ model and explain rule failures as paths through states. It writes a local
 Mermaid chart, report, and machine-readable model-check receipt. The check needs
