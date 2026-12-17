@@ -1,4 +1,4 @@
 interface:
   display_name: "Babysit PR"
-  short_description: "Review and repair a PR to a current-head verdict"
-  default_prompt: "Use $babysit-pr to review and repair this GitHub PR, run DiffOwl, push verified fixes, and mark a clean draft ready for review."
+  short_description: "Review and repair an existing PR through CI"
+  default_prompt: "Use $babysit-pr to address review feedback, push verified fixes, follow CI, and mark the draft ready when acceptance passes."

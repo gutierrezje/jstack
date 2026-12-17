@@ -27,6 +27,6 @@ When verifying delegated work, inspect the actual output artifact (git diff, fil
 The strongest proof is a deterministic script that re-runs the same comparison, not a one-time eyeball. Write the script, run it, and keep its output as an artifact a reviewer can re-run instead of trusting your word. A script comparing the old and new compiled output catches what a glance misses.
 
 Keep the artifact visible for the human. Put reviewer-facing results in the PR
-description and follow the [evidence storage rules](../../../open-pr/SKILL.md#evidence-storage-and-cleanup)
+description and follow the [evidence storage rules](../../../open-pr/references/pr-body.md#evidence-storage-and-cleanup)
 for attachments, temporary files, and versioned assets. Use **show-me-your-work**
 when a decision trail is needed; its size alone does not justify committing it.

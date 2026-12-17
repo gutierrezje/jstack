@@ -20,13 +20,14 @@ QA, and mergeability. Issue:
   failure cannot yet be attributed or resolved.
 
 For a draft PR, treat `READY` as provisional until the PR is open for review.
-When the user explicitly invoked this skill or directly asked to babysit,
-shepherd, or finish the PR, run `gh pr ready <number>` only after every `READY`
-condition passes. Refresh the live PR immediately. Issue `READY` only when the
-head SHA is unchanged and the PR is no longer a draft. If the transition fails
-or the head changes, issue `INCONCLUSIVE`. If this skill lacks explicit user
-authorization, ask before changing the draft state. A PR already open for review
-needs no transition.
+Respect the [user's authorization](../SKILL.md#user-authorization). If the
+request excludes promotion, leave the draft unchanged and report the checks
+and remaining transition without issuing `READY`. Otherwise, once every
+acceptance condition passes and promotion is authorized, run `gh pr ready <number>`
+or its platform equivalent. Refresh the live PR immediately. Issue `READY`
+only when the head SHA is unchanged and the PR is no longer a draft. If the
+transition fails or the head changes, issue `INCONCLUSIVE`. A PR already open
+for review needs no transition.
 
 Include the [DiffOwl handoff receipt](../../jesus-mode/references/diffowl.md#handoff-receipt)
 and add the current PR acceptance evidence:

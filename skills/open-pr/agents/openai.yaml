@@ -1,4 +1,4 @@
 interface:
   display_name: "Open PR"
-  short_description: "Prepare evidence-rich, review-ready PRs"
-  default_prompt: "Use $open-pr to prepare this branch, gather durable evidence and screenshots, and open or update its review-ready pull request."
+  short_description: "Publish a PR with a verified description and evidence"
+  default_prompt: "Use $open-pr to publish this branch, verify the PR description and evidence on GitHub, and return the link."

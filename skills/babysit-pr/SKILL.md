@@ -1,13 +1,14 @@
 ---
 name: babysit-pr
-description: "Babysit a PR to ready: review, repairs, CI, and a current-head verdict. Merging belongs to ship."
+description: "Babysit an existing PR through review, repairs, QA, and CI to a verdict on its latest commit."
 ---
 
 # Babysit PR
 
-Carry the PR through review, in-scope repairs, required QA, and hosted checks to
-a verdict supported by evidence for its current head. `$open-pr` prepares the
-review presentation; Babysit owns the review and repair cycle.
+Start with an existing PR. Review its current head, repair substantiated
+blockers, and follow CI through a verdict. If no PR exists, use
+[$open-pr](../open-pr/SKILL.md) only when the user also requested publication.
+Otherwise report the missing PR.
 
 ## User authorization
 
@@ -22,8 +23,8 @@ babysit, shepherd, or finish a PR, authorizes the complete repair loop:
 - resolve review threads whose concern is cleared on the current head; and
 - mark that PR ready for review after its current head earns `READY`.
 
-Automatic model selection of this skill does not grant push authority. An
-explicit read-only or review-only request also narrows the authorization.
+Automatic selection grants no write authority. Honor narrower requests,
+including read-only review, monitoring, or keeping the PR in draft.
 Require separate approval for force pushes, rebases that rewrite the remote
 branch, retargeting or replacing the PR branch, materially broader changes,
 public replies, closing or reopening the PR, other lifecycle changes, and merge.
@@ -37,22 +38,23 @@ When selected QA requires video, follow the
 [video evidence contract](../jesus-mode/references/video-evidence.md). Keep
 optional demonstration clips separate from required acceptance evidence.
 
-Track repairs, reviews, QA, and verification using the
-[model contributions contract](../open-pr/SKILL.md#model-contributions).
-Before issuing a verdict, refresh the PR's model contributions record when body
-edits are authorized; otherwise include the proposed update in the handoff.
-Handle follow-ups the same way: add work found outside the PR's scope to its
-[Follow-ups](../open-pr/SKILL.md#pr-body-contract) section, or list it in the
-handoff.
+Track repairs, reviews, QA, and verification in the
+[model contributions record](../open-pr/references/pr-body.md#model-contributions).
+When body edits are authorized, use the [PR body guide](../open-pr/references/pr-body.md)
+to refresh affected evidence, credits, and follow-ups before the verdict.
+Verify the edit on GitHub and resume acceptance at the same head. Otherwise
+return the proposed updates in the handoff.
 
 ## Workflow
 
-1. Capture repository and PR identity, base and head SHAs, worktree state,
+1. Start from the PR URL or branch and any handoff from Open PR. Confirm the
+   live repository and PR identity, base and head SHAs, worktree state,
    linked acceptance criteria, changed user journeys, checks, mergeability,
    draft state, and review threads. Use the
    [GitHub transport contract](../jesus-mode/references/codex-compatibility.md#github-transport).
    Keep issue numbers, PR numbers, and branch names distinct. Refresh the
-   snapshot after every push.
+   snapshot after every push. Reuse evidence that still covers the change
+   and investigate reported blockers against the live head.
 2. Read existing review receipts and apply the
    [DiffOwl coverage contract](../jesus-mode/references/diffowl.md), the authority
    for full reviews, repair coverage, reuse, and independent review. Inspect

@@ -44,9 +44,8 @@ Record each one in one of these places:
   the user's request or a standing instruction covers follow-up issues (see
   [issues](issues.md#reconcile-after-delivery)). Otherwise draft the set in
   chat and ask once for all of it.
-- **PR body.** List it under `## Follow-ups` when issue creation is not
-  authorized. This needs only the PR-edit authority of
-  [$open-pr](../../open-pr/SKILL.md).
+- **PR body.** When issue creation is outside scope and PR edits are authorized,
+  list it under [Follow-ups](../../open-pr/references/pr-body.md#pr-body-contract).
 - **Separate session.** When the runtime can start another user-visible
   session or task, offer one for work that deserves it. It becomes a home only
   once the user starts it or asks you to; a pending offer or proposal ends with

@@ -29,14 +29,14 @@ Match each child's model, effort, and fan-out to the job using [routes.md](refer
 
 ## Prepare evidence before implementation
 
-Track [model contributions](../open-pr/SKILL.md#model-contributions) from the
+Track [model contributions](../open-pr/references/pr-body.md#model-contributions) from the
 start of implementation, review, QA, or verification so PR preparation can
 attribute each role across agents and handoffs.
 
 Before reproducing a bug or starting implementation, follow
 [existing journey discovery](references/verification.md#discover-and-select-existing-journeys).
 Identify matching executable scenarios and remaining coverage gaps before choosing
-UI actions or new test helpers. Select the evidence needed to review the change. Apply the [PR evidence rules](../open-pr/SKILL.md#evidence-rules)
+UI actions or new test helpers. Select the evidence needed to review the change. Apply the [PR evidence rules](../open-pr/references/pr-body.md#evidence-rules)
 now, even when the user has not yet requested a PR. This prepares local evidence;
 publishing still requires the authority defined by the PR workflow.
 
@@ -55,7 +55,7 @@ useful for comparison; new UI needs captures of its implemented states.
 
 Save screenshots in a task-owned scratch directory outside tracked source as
 each affected state is exercised during implementation and verification. Follow
-the [evidence storage and cleanup rules](../open-pr/SKILL.md#evidence-storage-and-cleanup).
+the [evidence storage and cleanup rules](../open-pr/references/pr-body.md#evidence-storage-and-cleanup).
 Keep a compact record of artifact paths, journeys, observed
 results, and the revision or dirty checkout that produced them. Refresh affected
 captures after repairs and retain the record through handoffs or compaction so
@@ -71,8 +71,9 @@ continue independent work; keep it visible until resolved.
 - On Claude Code, read [claude-compatibility.md](references/claude-compatibility.md) before any other reference; it overrides codex-compatibility.md, including sections reached through anchored links.
 - On Antigravity, read [antigravity-compatibility.md](references/antigravity-compatibility.md) before any other reference; it overrides codex-compatibility.md, including sections reached through anchored links.
 - Under T3 Code, shown by a `T3 Code orchestration` section in your instructions, read [t3-code-compatibility.md](references/t3-code-compatibility.md) right after your provider overlay. It overrides both.
-- For executable code changes or PR work, read and follow [diffowl.md](references/diffowl.md). Preserve cumulative review coverage and avoid duplicate reviews.
-- Before any PR create or edit, read [$open-pr](../open-pr/SKILL.md). Use [$babysit-pr](../babysit-pr/SKILL.md) when the user asks to babysit, shepherd, or finish a PR. Those skills retain their authorization and completion requirements.
+- For executable code changes, PR review, or acceptance, follow [diffowl.md](references/diffowl.md). Publishing a PR alone needs no new model review.
+- To open a PR, publish branch updates, or edit its presentation, use [$open-pr](../open-pr/SKILL.md). For a body edit inside another workflow, use the [PR body guide](../open-pr/references/pr-body.md) and return to that workflow.
+- To babysit, shepherd, or finish an existing PR, use [$babysit-pr](../babysit-pr/SKILL.md). When asked to open and babysit, publish first and pass the PR to Babysit.
 - When the user asks to merge, release, deploy, close or reconcile issues after delivery, or clean up branches or worktrees, use [$ship](../ship/SKILL.md) for the selected phases and their evidence.
 - Before any subagent call, including reviewers requested by other skills, read [routes.md](references/routes.md) and the delegation sections of [codex-compatibility.md](references/codex-compatibility.md). Delegate when an independent question or disjoint work unit benefits from it. Brief implementation children with [poteto-agent.md](references/poteto-agent.md).
 - Read the relevant [codex-compatibility.md](references/codex-compatibility.md) section when using ported Cursor mechanics, GitHub operations, or task history.

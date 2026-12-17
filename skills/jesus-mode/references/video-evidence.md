@@ -105,7 +105,7 @@ product. Label that distinction in both the receipt and the handoff.
 ## Delivery and reuse
 
 Keep one-off recordings in task scratch space or an existing ignored artifact
-directory under the [evidence storage rules](../../open-pr/SKILL.md#evidence-storage-and-cleanup).
+directory under the [evidence storage rules](../../open-pr/references/pr-body.md#evidence-storage-and-cleanup).
 Publish selected clips only within an authorized PR or artifact operation using
 the [GitHub transport contract](codex-compatibility.md#github-transport).
 Include the journey, result, and source identity with the clip. Preserve its

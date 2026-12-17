@@ -107,7 +107,7 @@ On Claude Code, apply [claude-compatibility.md](claude-compatibility.md) to this
   the delivery path for PR screenshot evidence. Copying a rendered signed media
   URL into Markdown can leave an expiring reference. Maintained repository assets
   may remain versioned, but upload a copy when they serve as PR screenshots.
-  Follow the [evidence storage rules](../../open-pr/SKILL.md#evidence-storage-and-cleanup).
+  Follow the [evidence storage rules](../../open-pr/references/pr-body.md#evidence-storage-and-cleanup).
 - After updating the PR, read back its raw body and rendered `body_html` through
   the authenticated API. Confirm selected screenshots use returned attachment
   URLs in the body and render as image elements, with no leftover local or
