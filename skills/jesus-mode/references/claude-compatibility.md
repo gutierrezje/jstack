@@ -33,7 +33,7 @@ On Claude Code, apply the [Codex compatibility contract](codex-compatibility.md)
 ## State and history
 
 - Claude Code has no portable task-history tool. Reconstruct from the current conversation and its summary, git and PR evidence, and explicit resume artifacts. Use session-history tools only when the current tool list exposes them.
-- Do not scan session files for task history. The only exception is the bounded, read-only [voice discovery](../../prose/SKILL.md#discover-the-users-voice) in `$prose` when writing as the user and local access is allowed.
+- Do not scan session files for task history. The only exception is the bounded, read-only [check for intent and voice](../../prose/SKILL.md#check-recent-chats) in `$prose` when writing as the user and local access is allowed.
 - Skill paths for retrospectives are `.claude/skills/`, `~/.claude/skills/`, and plugin-installed skills under `~/.claude/plugins/`, in addition to the Codex paths.
 
 ## Authorization

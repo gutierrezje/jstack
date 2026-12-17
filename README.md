@@ -34,9 +34,10 @@ your goal before work starts, and [$sharpen](skills/sharpen/SKILL.md) makes a ta
 deeper before it is handed off.
 
 Use [$prose](skills/prose/SKILL.md) to turn notes into posts or rewrite a message
-in your voice. It looks for relevant examples in recent Codex and Claude Code
-chats when available, giving extra weight to drafts you explicitly liked.
-Say “use only this draft” to skip history. It saves no voice profile.
+in your voice. It checks recent Codex and Claude Code chats about the same
+work to understand the point you want to make. It draws on other writing
+for style, giving extra weight to drafts you explicitly liked.
+Say “use only this draft” to skip history. It saves no profile.
 For technical editing, use [$unslop](skills/unslop/SKILL.md).
 
 Use the explicitly invoked [$statechart](skills/statechart/SKILL.md) to check a finite
