@@ -82,8 +82,8 @@ unrelated research and private background.
   For a technical story, connect the result to the mechanism that explains it.
 - **From a draft**, keep lines that already sound like the author. Read past
   the opening for the sentence that says what happened. Try starting there.
-  Preserve deliberate repetition, asides, and technical terms the reader uses.
-  A light edit can leave most of the draft alone.
+  Keep technical terms the reader uses. A light edit can leave most of the
+  draft alone.
 - **In a reply**, answer the recipient's question first. Keep the details they
   need to act, including conditions on any dates or commitments.
 - **For social posts**, choose one idea per post. For X, pick the observation
@@ -91,14 +91,32 @@ unrelated research and private background.
   LinkedIn, use the extra space for the part a curious reader would ask about.
   When asked for both, draft each independently from the same facts.
 
-Let related sentences share a paragraph. Read the ending without the last
-sentence. Cut it if it adds only a moral, an applause line, or a request for
-engagement. Keep a genuine question or request.
+## Keep the conversational rhythm
+
+Let related sentences share a paragraph. Keep contractions, asides, and
+loose phrasing that sound like the author. Before tightening a passage,
+read it both ways. Keep the longer version if the reader would lose a step
+in the author's thinking or the timing of a joke.
+
+“I tried it on my phone. I tried it on my laptop. What I hadn't tried was
+starting on one and finishing on the other.” The repetition shows why the
+author thought they'd covered both devices. “I missed a cross-device bug”
+loses that.
+
+Try removing stock transitions like “Here's why that matters” and setups
+like “The result?” If the connection is clear, trust the reader to make it.
+If it's missing, explain how one thing led to the next. When the numbers
+show the size of a change, skip the “huge win” unless that's how the
+author described it.
 
 For humor, let the odd detail do the work. Suppose the author tested a bird
 identification app on two recordings of their kettle. “I tried two different
 recordings and my bird app is pretty sure my kettle's a robin” already lands
 the joke. Adding “Guess I need to start buying birdseed” buries it.
+
+Read the ending without the last sentence. Cut it if it adds only a moral,
+an applause line, or a request for engagement. Keep a genuine question or
+request.
 
 ## Check the final copy
 
