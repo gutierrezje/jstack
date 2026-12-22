@@ -35,7 +35,11 @@ list are recorded.
 
 ### 2. Inventory the running environment
 
-Inspect installed multiplexers, their active sessions, occupied ports, matching
+Start with `sweep.mjs record show`. If this thread already has an environment,
+follow [one per thread](../jesus-mode/references/simulator-lifecycle.md#keep-one-per-thread):
+repair what died, confirm the code target, and skip to step 5.
+
+Otherwise inspect installed multiplexers, their active sessions, occupied ports, matching
 processes, devices, and shared development services. Resolve the owner and
 target of each matching process before changing it. Reuse a healthy process
 when it is already visible in the selected workspace. If the same checkout owns
@@ -131,16 +135,17 @@ Leave recording duration and journey proof to the project verifier.
 Lead with the exact attach command. Then report the workspace map, code identity,
 ready and failed components, intentionally omitted components, shared service
 target, how processes persist or stop after detaching, the resource record path
-from `sweep.mjs record path`, and that step 7 tears the environment down.
+from `sweep.mjs record path`, and that the environment stays up until the thread ships.
 
 Complete this step when the user can run one command and see every required
 live process, and each process is either verified ready or visibly blocked with
 an actionable error.
 
-### 7. Tear down when testing ends
+### 7. Tear down when the thread ships
 
-Run this when the user ends testing, or when the workflow that asked for the
-environment ends, such as QA or [ship cleanup](../ship/references/cleanup.md).
+Run this during [ship cleanup](../ship/references/cleanup.md), or when the user
+asks or abandons the work. Finishing one request or one QA pass is not enough;
+the next request reuses the environment.
 Stop only what this setup started; leave reused, pre-existing, and shared
 processes running.
 

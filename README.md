@@ -81,8 +81,10 @@ relying on hooks, add the following rule to `~/.codex/AGENTS.md`.
 ```markdown
 When a request or follow-up calls for a code change, read and follow
 `$jstack:jesus-mode` before investigating, planning, or editing. This
-includes features, bug fixes, refactors, and tests. Skip only tiny
-mechanical edits such as typo fixes and local renames.
+includes features, bug fixes, refactors, and tests. Handle small layout,
+styling, copy, icon, and mechanical edits directly: edit, look once in the
+running app, show the result, and stop. Leave tests, docs, and reviews for
+the PR.
 ```
 
 If you only want the skills, copy the directories under `skills/` into

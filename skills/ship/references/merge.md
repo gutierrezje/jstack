@@ -8,9 +8,9 @@ policy. Use ordinary GitHub flow; use Graphite only when configured and requeste
 
 Freeze each PR's base and head. Apply
 [current-head acceptance](../../babysit-pr/references/acceptance.md) and the
-[DiffOwl coverage contract](../../jesus-mode/references/diffowl.md). Reuse completed
-coverage and wait for an adequate running review. A workflow transition alone
-does not justify another full review.
+[DiffOwl coverage contract](../../jesus-mode/references/diffowl.md), which runs one
+review of the final head when code changed since the PR opened. Reuse completed
+coverage and wait for an adequate running review.
 
 Resolve every finding from reviews that ran, including automatic reviews, with
 evidence. A suspected false positive needs a relevant reproduction or source

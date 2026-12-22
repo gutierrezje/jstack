@@ -32,8 +32,11 @@ return to the caller. Skip branch preparation and checks.
    Reuse current tests, artifacts, and review results. Run missing checks required
    by the change, repository, or issue and collect missing evidence on the most
    faithful practical surface. Narrow unsupported claims and disclose gaps.
-   Report code defects you find. Opening a PR alone does not start a code repair
-   or model review.
+   When executable code changed, run the
+   [PR-opening review](../jesus-mode/references/diffowl.md#review-twice-per-pr)
+   on the prepared commit while you gather evidence and write the body. Repair
+   confirmed defects before publishing when this task made the change;
+   otherwise report them.
 3. Follow the [evidence storage rules](references/pr-body.md#evidence-storage-and-cleanup)
    before staging. Commit coherent units using repository conventions. Keep
    commit bodies from restating their subject. Push to the intended branch and

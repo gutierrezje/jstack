@@ -7,8 +7,8 @@ Select matching executable scenarios as well as feature recipes; record uncovere
 acceptance requirements before choosing interactive checks. Use the repository's environment-setup skill
 when one exists to align the exact checkout, client or frontend build, backend,
 device or browser, authentication, logs, and data target. Do not duplicate its
-process-management workflow inside this skill. When QA ends, tear down an
-environment it started through that skill unless the user wants it kept.
+process-management workflow inside this skill. Keep the
+environment running for the rest of the thread; shipping tears it down.
 
 Run the selected feature IDs after repairs have settled. Read each
 machine-readable receipt and confirm the head SHA, feature and entry point,

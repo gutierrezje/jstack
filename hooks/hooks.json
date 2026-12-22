@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo 'For any code change beyond a tiny mechanical edit, load jstack:jesus-mode before investigating, planning, or editing. This includes follow-up requests. Also load it for investigations, issue triage, and PR work.'"
+            "command": "echo 'Make small layout, styling, copy, icon, and mechanical edits directly: edit, look once in the running app, show the user, stop. Leave tests, docs, and reviews for the PR. For any other code change, load jstack:jesus-mode before investigating, planning, or editing. Also load it for investigations, issue triage, and PR work.'"
           }
         ]
       }

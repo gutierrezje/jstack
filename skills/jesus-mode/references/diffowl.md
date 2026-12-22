@@ -19,46 +19,49 @@ changes unless the user asks for it or the repository requires it.
   authorization.
 - GitHub owns PR state, hosted checks, and review threads.
 
-## Build one coverage chain
+## Review twice per PR
 
-1. At the first coherent checkpoint, obtain one complete DiffOwl review of the
-   exact `base...head` change. Reuse an existing successful report when its base,
-   head, and effective diff match. A workflow transition from implementation to
-   Open PR or Babysit does not justify another full review.
-2. After that checkpoint, cover repairs with exact commit reviews or contiguous
-   repair ranges. Prefer automatic post-commit reviews. A new commit extends the
-   chain; it does not erase earlier coverage.
-3. Start another full review only when the base or history changed, a repair
-   broadly changed the reviewed design or behavior, or the existing chain cannot
-   be proved.
-4. Preserve the report identity, exact base and head, reviewed commits or range,
-   result, and finding dispositions. Prove coverage from report metadata and Git
-   OIDs. A mutable `latest` alias is not proof by itself.
+Run a full review of the exact `base...head` change at two points:
 
-When commits are part of the authorized workflow, create a commit only after the
-work forms a coherent, verified unit. Let its automatic review finish before
-starting a manual review for the same commit. Keep follow-up fixes local until
-they form the next coherent repair unit.
+1. **When the PR opens.** Review the committed branch before or while publishing
+   it. A fast-lane change waits for this point like any other.
+2. **Before merge.** If executable code changed since the first review, or the
+   base or history changed in a way that invalidates it, review the final head
+   once. Otherwise reuse the first review.
+
+Between those points, verify each commit with focused checks and start no model
+review. A change that lands without a PR gets one review before it lands.
+
+Run each review with `diffowl review --base <base-oid>` from a checkout whose
+`HEAD` equals the intended head OID, or use `$run-diffowl-review` when available.
+Consume an adequate running or completed review before launching another. A
+workflow transition alone never justifies a new review.
+
+Batch the repairs from a review into one commit and verify each one directly.
+Repairs from the first review are covered by the second. Repairs from the second
+need another review only when they change security, authorization, data,
+migration, or concurrency behavior, or redesign what was reviewed; cover them
+with one `diffowl review --commit <repair-oid>`. For other repairs, the direct
+verification closes the finding. `diffowl readiness` then lists the repair commit
+as uncovered; name that commit and its verification in the receipt.
+
+A repository may still have a hook that reviews each commit. Do not wait for its
+reviews between the two points. Take their findings as input to the next one.
+
+Preserve the report identity, exact base and head, result, and finding
+dispositions. Prove coverage from report metadata and Git OIDs. A mutable
+`latest` alias is not proof by itself.
 
 For a read-only PR review, review its committed `base...head` range and report
 findings without making repairs. Lack of commit authority does not change the
 review target.
 
-For uncommitted implementation when commits are not authorized, run one full
-staged or working-tree review at the coherent checkpoint. Batch authorized local
-repairs and inspect the focused repair delta directly. Run a second full snapshot
-only when the repair broadly invalidated the first review. Never label a repeated
-full snapshot as repair-delta coverage.
+For uncommitted implementation when commits are not authorized, review the staged
+or working tree only when the user asks for a review.
 
-If automatic coverage is missing, failed, or stale, run one manual fallback with
-the same exact scope. If the available DiffOwl interface cannot prove coverage,
-record the gap and keep any readiness verdict `INCONCLUSIVE`.
-
-For a missing full PR checkpoint, use `$run-diffowl-review` when available.
-Otherwise run `diffowl review --base <base-oid>` from a checkout whose `HEAD`
-equals the intended head OID. Preserve the timestamped report, reviewed range,
-and finding IDs. An exact-head commit report cannot replace the initial full
-branch checkpoint. Consume an adequate running review before launching another.
+If a required review fails, retry it once with the same exact scope. If DiffOwl
+still cannot prove coverage, record the gap and keep any readiness verdict
+`INCONCLUSIVE`.
 
 ## Findings and corrections
 
@@ -106,7 +109,7 @@ instead of asking again for the same data, destination, and purpose.
 
 An independent Codex review is not a default requirement for every repair
 commit. When a repair warrants an independent review, scope that review to the
-commit. Let DiffOwl provide the ordinary coverage chain.
+commit. DiffOwl provides the ordinary coverage.
 
 ## Handoff receipt
 
@@ -115,8 +118,9 @@ Pass this receipt between implementation, Open PR, Babysit, and Shipping:
 ```text
 base: <SHA>
 head: <SHA>
-full-review: <base...head, report identity, result, dispositions>
-repair-coverage: <commits or ranges through head, reports, dispositions> | none
+opening-review: <base...head, report identity, result, dispositions>
+merge-review: <base...head, report identity, result, dispositions> | reused opening review | pending
+repairs-after-merge-review: <commits, direct verification or commit review> | none
 pending-review: <scope and runner> | none
 independent-review: <scope, result, dispositions> | not required
 coverage-gap: <missing or stale evidence> | none
