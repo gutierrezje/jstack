@@ -24,3 +24,7 @@ adapted from `skills/productivity/writing-for-agents` in
 `321658273cb1d20b76026717d027d505790106d4`, Copyright (c) 2026 Matt Pocock, under
 the MIT License. Jstack converted the skill into guides, prefers `AGENTS.md` over
 `CLAUDE.md`, and adds its own invocation-parity note.
+
+The [Prose skill](skills/prose/SKILL.md) adapts voice matching and editing
+guidance from [Humanizer](https://github.com/blader/humanizer) version 2.9.1,
+Copyright (c) 2025 Siqi Chen, under the [MIT License](LICENSE).

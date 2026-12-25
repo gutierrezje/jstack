@@ -20,14 +20,14 @@ For substantiated blockers:
 
 1. Make the smallest in-scope repair and run focused verification.
 2. Commit a coherent, verified repair unit under the active authorization.
-3. Follow the DiffOwl contract to extend coverage and dispose findings. Keep
-   subsequent repairs local until the next coherent unit is ready.
+3. Dispose the findings the repair clears. Keep subsequent repairs local until
+   the next coherent unit is ready. The DiffOwl contract decides when the next
+   review runs; a repair commit alone does not start one.
 4. Before pushing, inspect the complete repair delta. Require passing local
-   checks, coverage through the local head, dispositions for all findings and
-   independent reviews, no known repair remaining, and no review still running
-   on that head.
+   checks, dispositions for all findings and independent reviews, and no known
+   repair remaining.
 5. Non-force push to the existing PR branch when authorized. Confirm the remote
-   OID equals the reviewed local OID and update the shared coverage receipt.
+   OID equals the verified local OID and update the shared coverage receipt.
    Refresh hosted checks and acceptance against that remote head.
 
 If the request is read-only or otherwise narrower, report substantiated findings

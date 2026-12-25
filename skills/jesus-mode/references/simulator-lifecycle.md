@@ -31,6 +31,31 @@ Keep the creation observation and evidence locations with the task's evidence. A
 setup handoff, delegation, and resumed shipping; conversation history alone is
 insufficient when ownership cannot be reconstructed.
 
+## Keep one per thread
+
+Use one simulator for the whole thread, from the first check until its last PR
+merges.
+Keep its app, local backend, disposable test account, and multiplexer session
+running between requests, so a follow-up starts from a working app.
+
+Before creating anything, look for what this thread already owns:
+
+```bash
+node <skills-dir>/ship/scripts/sweep.mjs record show
+```
+
+Restart a component that died and rebuild the client after a native change.
+Neither needs a new simulator. Give a subagent the existing UDID and let one
+agent drive the simulator at a time.
+
+Create a second simulator only when the user asks, or when PR checks need another
+device size. Remove that extra one after the check.
+
+The end of a request, a passing check, or an opened PR is not a reason to tear
+down. Remove the environment after the last PR merges, when the user asks, or when
+the user abandons the work. A thread that stops without shipping leaves its
+entries in the resource record, where a later cleanup sweep finds them.
+
 ## Release owned resources
 
 When the thread finishes its selected shipping phases, include branch-owned

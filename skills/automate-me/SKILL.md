@@ -13,6 +13,6 @@ Turn repeated working preferences into one concise personal mode skill.
 3. Confirm weak or conflicting preferences with the user. Promote only repeated, behavior-changing signals.
 4. Cluster rules by response style, autonomy, investigation, delegation, verification, code/prose discipline, and process. Omit empty categories.
 5. Use `$skill-creator` and the [writing-for-agents guide](../jesus-mode/references/writing-for-agents.md) to create or update the mode globally unless the user requests project-local scope.
-6. Use `$humanizer`, or [$unslop](../unslop/SKILL.md) when it is absent, on human-facing prose, validate the skill, and show the final triggers and rules.
+6. Use [$prose](../prose/SKILL.md) for human-facing text. Validate the skill and show the final triggers and rules.
 
 Completion means one validated mode skill exists at the agreed scope, with no rule based solely on invented or inaccessible history.

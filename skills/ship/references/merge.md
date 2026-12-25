@@ -8,9 +8,9 @@ policy. Use ordinary GitHub flow; use Graphite only when configured and requeste
 
 Freeze each PR's base and head. Apply
 [current-head acceptance](../../babysit-pr/references/acceptance.md) and the
-[DiffOwl coverage contract](../../jesus-mode/references/diffowl.md). Reuse completed
-coverage and wait for an adequate running review. A workflow transition alone
-does not justify another full review.
+[DiffOwl coverage contract](../../jesus-mode/references/diffowl.md), which runs one
+review of the final head when code changed since the PR opened. Reuse completed
+coverage and wait for an adequate running review.
 
 Resolve every finding from reviews that ran, including automatic reviews, with
 evidence. A suspected false positive needs a relevant reproduction or source
@@ -44,9 +44,8 @@ Record each one in one of these places:
   the user's request or a standing instruction covers follow-up issues (see
   [issues](issues.md#reconcile-after-delivery)). Otherwise draft the set in
   chat and ask once for all of it.
-- **PR body.** List it under `## Follow-ups` when issue creation is not
-  authorized. This needs only the PR-edit authority of
-  [$open-pr](../../open-pr/SKILL.md).
+- **PR body.** When issue creation is outside scope and PR edits are authorized,
+  list it under [Follow-ups](../../open-pr/references/pr-body.md#pr-body-contract).
 - **Separate session.** When the runtime can start another user-visible
   session or task, offer one for work that deserves it. It becomes a home only
   once the user starts it or asks you to; a pending offer or proposal ends with

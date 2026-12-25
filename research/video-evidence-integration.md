@@ -27,7 +27,7 @@ what its output covers.
 | [Set up test environment](../skills/setup-test-environment/SKILL.md) and [application targets](../skills/setup-test-environment/references/application-targets.md) | Align checkout, client, services, backend, device, and visible processes. | When video is selected, identify the capture target and check recorder prerequisites. Leave journey selection and recording duration to the verifier. |
 | [Create verification skill](../skills/create-verification-skill/SKILL.md) | Adopts existing controllers or creates project adapters, feature recipes, and receipts. | Teach the selected adapter to record a feature run and finalize its artifacts; add the exact capture commands to the recipe. |
 | [Verification contract](../skills/jesus-mode/references/verification.md) | Requires capabilities, target checks, owned resources, automatic action evidence, receipts, and cleanup. Already lists `record` under performance capabilities. | Define video separately from performance profiling and attach recording metadata to the existing receipt. |
-| [Open PR](../skills/open-pr/SKILL.md#evidence-rules) | Reuses valid artifacts, requires screenshots for relevant UI states, allows supplemental recordings, keeps one-off evidence out of Git. | Publish selected clips beside screenshot summaries; verify video playback and captions using video-specific checks. |
+| [Open PR](../skills/open-pr/references/pr-body.md#evidence-rules) | Reuses valid artifacts, requires screenshots for relevant UI states, allows supplemental recordings, keeps one-off evidence out of Git. | Publish selected clips beside screenshot summaries; verify video playback and captions using video-specific checks. |
 | [Babysit QA](../skills/babysit-pr/SKILL.md) | Selects affected feature recipes, checks receipts against the current target, reruns affected recipes after repairs. | Check required recording coverage through the same receipt. Do not create a second acceptance ledger or rerun all videos after unrelated changes. |
 | [Show me your work](../skills/show-me-your-work/SKILL.md) | Links evidence at material decision and verification checkpoints. | Point to the existing feature receipt and clip when useful; avoid another recording archive. |
 
@@ -116,7 +116,7 @@ establish that video is configured or working.
 
 ## PR delivery
 
-Preserve [existing storage rules](../skills/open-pr/SKILL.md#evidence-storage-and-cleanup):
+Preserve [existing storage rules](../skills/open-pr/references/pr-body.md#evidence-storage-and-cleanup):
 working videos belong in task scratch space or an ignored artifact directory;
 selected reviewer clips are published only within an authorized PR operation.
 Keep raw captures and traces out of source history by default.

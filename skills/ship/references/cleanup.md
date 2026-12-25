@@ -40,7 +40,7 @@ work before removing its last ref or checkout.
 
 Preserve needed failure evidence and recovery material outside removal targets.
 Stop only task-owned processes: for an environment the task set up, run
-[Tear down](../../setup-test-environment/SKILL.md#7-tear-down-when-testing-ends),
+[Tear down](../../setup-test-environment/SKILL.md#7-tear-down-when-the-thread-ships),
 which stops and releases what the worktree's resource record lists.
 Prefer the app's managed worktree archive API for
 attached managed checkouts; retain needed ignored files separately because archive

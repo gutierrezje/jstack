@@ -29,6 +29,7 @@ This contract overrides Cursor-specific mechanics retained in the ported pstack 
 - Replace Cursor `/loop` with Codex recurring automation only when the user requested monitoring or a recurring run. Use bounded agent waits for child completion.
 - Replace Cursor's `create-skill` with `$skill-creator` and the [writing-for-agents guide](writing-for-agents.md).
 - Use available Codex GitHub, CI, UI-control, CLI-control, deslop, humanizer, and verification skills instead of assuming Cursor built-ins or Bugbot.
+- Treat retained references to pstack's `bootstrap.ts`, `orch`, `watch-pr`, and `worktree-audit.sh` as design context only. Those Cursor/Bun/Graphite executables are intentionally not installed in this Codex port; use native Codex task, GitHub, CI, and filesystem tools instead.
 
 ## Companion skills
 
@@ -40,10 +41,8 @@ Jstack names a few skills it does not ship. Use each one when it is installed; o
 | `$cursor-team-kit:control-ui` | [Cursor Team Kit](https://github.com/cursor/plugins/tree/main/cursor-team-kit) | Drive the UI with the runtime's browser, Chrome, or computer-use tools, or the project's own UI driver |
 | `$cursor-team-kit:control-cli` | Cursor Team Kit | Run the CLI in a terminal multiplexer or a scripted shell session and capture its output |
 | `$cursor-team-kit:workflow-from-chats` | Cursor Team Kit | Mine only the current task and examples the user provides |
-| `$humanizer` | Any installed humanizer skill | [$unslop](../../unslop/SKILL.md) |
 
 Report which path ran when a fallback replaces a companion skill.
-- Treat retained references to pstack's `bootstrap.ts`, `orch`, `watch-pr`, and `worktree-audit.sh` as design context only. Those Cursor/Bun/Graphite executables are intentionally not installed in this Codex port; use native Codex task, GitHub, CI, and filesystem tools instead.
 
 ## Review authorization
 
@@ -121,7 +120,7 @@ On Claude Code, apply [claude-compatibility.md](claude-compatibility.md) to this
   the delivery path for PR screenshot evidence. Copying a rendered signed media
   URL into Markdown can leave an expiring reference. Maintained repository assets
   may remain versioned, but upload a copy when they serve as PR screenshots.
-  Follow the [evidence storage rules](../../open-pr/SKILL.md#evidence-storage-and-cleanup).
+  Follow the [evidence storage rules](../../open-pr/references/pr-body.md#evidence-storage-and-cleanup).
 - After updating the PR, read back its raw body and rendered `body_html` through
   the authenticated API. Confirm selected screenshots use returned attachment
   URLs in the body and render as image elements, with no leftover local or

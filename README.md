@@ -17,11 +17,15 @@ All credit goes to @poteto :)
 Jstack is the name of the plugin. `$jesus-mode` is its general-purpose workflow.
 It uses [DiffOwl coverage](skills/jesus-mode/references/diffowl.md) as the record
 of model review, reusing one full review and exact repair ranges across
-implementation, babysitting, and shipping. `$babysit-pr` stays with a PR through
-full review and repair, waits for CI, and tells you whether the latest commit is
-ready. `$open-pr` prepares the review experience around What, How, Why, and
-Evidence. It verifies that screenshots and other artifacts are durable and
-readable, but leaves heavy review cycles to `$babysit-pr`.
+implementation, babysitting, and shipping.
+
+- [$open-pr](skills/open-pr/SKILL.md) publishes the branch, verifies the PR
+  description and evidence on GitHub, and returns the link and current check
+  status. Updates preserve draft state by default.
+- [$babysit-pr](skills/babysit-pr/SKILL.md) takes an existing PR through review,
+  repairs, QA, and CI. It marks a draft ready only after the latest commit
+  passes acceptance. Ask for both to continue from publication through acceptance.
+
 [$ship](skills/ship/SKILL.md) carries selected work through merge, release,
 live verification, issue reconciliation, and cleanup, reusing review evidence
 and reporting results in chat.
@@ -32,6 +36,13 @@ message, including the context needed for each decision waiting on you, or
 subtitled video. [$in-your-own-words](skills/in-your-own-words/SKILL.md) restates
 your goal before work starts, and [$sharpen](skills/sharpen/SKILL.md) makes a task
 deeper before it is handed off.
+
+Use [$prose](skills/prose/SKILL.md) to turn notes into posts or rewrite a message
+in your voice. It checks recent Codex and Claude Code chats about the same
+work to understand the point you want to make. It draws on other writing
+for style, giving extra weight to drafts you explicitly liked.
+Say “use only this draft” to skip history. It saves no profile.
+For technical editing, use [$unslop](skills/unslop/SKILL.md).
 
 Use the explicitly invoked [$statechart](skills/statechart/SKILL.md) to check a finite
 TLA+ model and explain rule failures as paths through states. It writes a local
@@ -62,6 +73,19 @@ Clone the repository and install it through Codex's plugin UI, or add the
 checkout as a local plugin source. The manifest is at
 `.codex-plugin/plugin.json`. Jstack does not require a build step or an external
 service.
+
+Codex runs Jstack's [startup reminder](hooks/hooks.json) only after you review
+and trust the hook. To make Jesus mode your default across projects without
+relying on hooks, add the following rule to `~/.codex/AGENTS.md`.
+
+```markdown
+When a request or follow-up calls for a code change, read and follow
+`$jstack:jesus-mode` before investigating, planning, or editing. This
+includes features, bug fixes, refactors, and tests. Handle small layout,
+styling, copy, icon, and mechanical edits directly: edit, look once in the
+running app, show the result, and stop. Leave tests, docs, and reviews for
+the PR.
+```
 
 If you only want the skills, copy the directories under `skills/` into
 `~/.agents/skills/`, which Codex, Antigravity, Pi, and Cursor all read. Claude
@@ -135,8 +159,8 @@ Use `$jesus-mode` for general work, or invoke a specialist directly:
 ```text
 Use $jesus-mode to diagnose and fix this bug with evidence.
 Use $arena to compare two implementation approaches and judge them.
-Use $open-pr to prepare this branch, gather evidence, and open its review-ready pull request.
-Use $babysit-pr to review this PR and keep working on it until DiffOwl and CI are clean.
+Use $open-pr to open a PR for this branch with evidence and send me the link.
+Use $babysit-pr to address feedback on this PR and follow CI until it’s ready.
 Use $ship to merge this PR, release to production if applicable, verify delivery, close or reconcile related issues, and clean up its worktree and local and remote branches.
 ```
 

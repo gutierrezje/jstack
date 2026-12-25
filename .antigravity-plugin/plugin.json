@@ -7,7 +7,7 @@
   "suggestedPrompts": [
     "Use /jesus-mode to diagnose and fix a bug with evidence.",
     "Use /arena to compare two implementation approaches and judge them.",
-    "Use /open-pr to prepare this branch, gather evidence, and open its review-ready pull request."
+    "Use /open-pr to publish this branch, verify the PR description and evidence on GitHub, and return the link."
   ],
   "author": {
     "name": "Jstack contributors"

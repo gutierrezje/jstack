@@ -1,20 +1,44 @@
 ---
 name: jesus-mode
-description: "Default workflow for features, bug fixes, investigations, issue triage, and PRs. Jesus mode/pstack."
+description: "Use for code changes beyond small tweaks, plus investigations, issue triage, and PR work."
 ---
 
 # Jesus mode
 
-Stay active across turns in the current task until the user opts out. Activate mid-conversation once a question turns into investigating or changing code. Apply rigor when the request is non-trivial; stay direct for tiny work.
+For features, fixes, refactors, and tests, start before investigating, planning, or editing.
+If a question turns into an investigation or a change request, start then.
+Stay active for the rest of the task unless the user opts out.
+
+Use the workflow even for a one-line fix when it needs diagnosis or a regression test.
+
+## Fast lane
+
+Take the fast lane for a small change to layout, styling, copy, or an icon, and
+for mechanical edits such as typo fixes and local renames. Follow-up tweaks to a
+feature in progress qualify. A change to data, sign-in, permissions, navigation,
+backend code, or a shared component's behavior does not.
+
+1. Make the edit. Skip the rest of this skill, its playbooks, and its references.
+   Read only the project design or copy rules that cover the change.
+2. For a visible change, look at the result once in the running app. When an
+   element moved or changed size, look once more at the largest text size. Other
+   screen sizes wait for the PR. Reuse this thread's
+   [test environment](references/simulator-lifecycle.md#keep-one-per-thread).
+3. Show the user the result and stop. Leave full test suites, reviews, tests, and
+   docs for the PR.
+
+Commit once the user accepts the change or moves on. Before publishing, run the
+checks the repository requires on the combined change. If the change turns out to
+need more than this lane allows, say so in one line and switch to the workflow.
 
 Complete the requested outcome through implementation, relevant verification, and repair. Continue while safe, in-scope work remains. Ask only for material product choices, ambiguous destructive targets, or new external authority.
 
-For substantial work, read the closest matching playbook below and the
+For work outside the fast lane, read the closest matching playbook and the
 [principles index](references/principles-index.md) before settling the approach.
 Use the playbook to shape execution and verification, and name it once in a
 progress update. Use the index to select principle guides before consequential
 choices about data models, boundaries, shared state, failure handling, or
-verification. Work directly on tiny tasks or when no playbook fits. Use a plan
+verification. Work directly when no playbook fits. Use a plan
 when dependencies or uncertainty need tracking. A user-requested planning
 deliverable remains planning-only.
 
@@ -24,14 +48,14 @@ Match each child's model, effort, and fan-out to the job using [routes.md](refer
 
 ## Prepare evidence before implementation
 
-Track [model contributions](../open-pr/SKILL.md#model-contributions) from the
+Track [model contributions](../open-pr/references/pr-body.md#model-contributions) from the
 start of implementation, review, QA, or verification so PR preparation can
 attribute each role across agents and handoffs.
 
 Before reproducing a bug or starting implementation, follow
 [existing journey discovery](references/verification.md#discover-and-select-existing-journeys).
 Identify matching executable scenarios and remaining coverage gaps before choosing
-UI actions or new test helpers. Select the evidence needed to review the change. Apply the [PR evidence rules](../open-pr/SKILL.md#evidence-rules)
+UI actions or new test helpers. Select the evidence needed to review the change. Apply the [PR evidence rules](../open-pr/references/pr-body.md#evidence-rules)
 now, even when the user has not yet requested a PR. This prepares local evidence;
 publishing still requires the authority defined by the PR workflow.
 
@@ -50,7 +74,7 @@ useful for comparison; new UI needs captures of its implemented states.
 
 Save screenshots in a task-owned scratch directory outside tracked source as
 each affected state is exercised during implementation and verification. Follow
-the [evidence storage and cleanup rules](../open-pr/SKILL.md#evidence-storage-and-cleanup).
+the [evidence storage and cleanup rules](../open-pr/references/pr-body.md#evidence-storage-and-cleanup).
 Keep a compact record of artifact paths, journeys, observed
 results, and the revision or dirty checkout that produced them. Refresh affected
 captures after repairs and retain the record through handoffs or compaction so
@@ -66,14 +90,15 @@ continue independent work; keep it visible until resolved.
 - On Claude Code, read [claude-compatibility.md](references/claude-compatibility.md) before any other reference; it overrides codex-compatibility.md, including sections reached through anchored links.
 - On Antigravity, read [antigravity-compatibility.md](references/antigravity-compatibility.md) before any other reference; it overrides codex-compatibility.md, including sections reached through anchored links.
 - Under T3 Code, shown by a `T3 Code orchestration` section in your instructions, read [t3-code-compatibility.md](references/t3-code-compatibility.md) right after your provider overlay. It overrides both.
-- For executable code changes or PR work, read and follow [diffowl.md](references/diffowl.md). Preserve cumulative review coverage and avoid duplicate reviews.
-- Before any PR create or edit, read [$open-pr](../open-pr/SKILL.md). Use [$babysit-pr](../babysit-pr/SKILL.md) when the user asks to babysit, shepherd, or finish a PR. Those skills retain their authorization and completion requirements.
+- To open, review, accept, or merge a PR with executable code changes, follow [diffowl.md](references/diffowl.md). It runs one review when the PR opens and one before merge, never one per commit.
+- To open a PR, publish branch updates, or edit its presentation, use [$open-pr](../open-pr/SKILL.md). For a body edit inside another workflow, use the [PR body guide](../open-pr/references/pr-body.md) and return to that workflow.
+- To babysit, shepherd, or finish an existing PR, use [$babysit-pr](../babysit-pr/SKILL.md). When asked to open and babysit, publish first and pass the PR to Babysit.
 - When the user asks to merge, release, deploy, close or reconcile issues after delivery, or clean up branches or worktrees, use [$ship](../ship/SKILL.md) for the selected phases and their evidence.
 - Before any subagent call, including reviewers requested by other skills, read [routes.md](references/routes.md) and the delegation sections of [codex-compatibility.md](references/codex-compatibility.md). Delegate when an independent question or disjoint work unit benefits from it. Brief implementation children with [poteto-agent.md](references/poteto-agent.md).
 - Read the relevant [codex-compatibility.md](references/codex-compatibility.md) section when using ported Cursor mechanics, GitHub operations, or task history.
 - Use [related task context](references/codex-compatibility.md#related-task-context) when the user refers to prior work or a missing earlier decision affects the task.
 - Before reporting or acting on measured performance, follow [benchmark-checklist.md](references/benchmark-checklist.md). Keep correctness and completed-work counts with the timing evidence.
-- Write plainly: lead with the result, use concrete verbs, and omit filler. Use [$unslop](../unslop/SKILL.md) for a prose-editing pass. For docs, RFCs, readmes, PR descriptions, or commit messages, follow [technical-writing.md](references/technical-writing.md).
+- Write plainly. Lead with the result, use concrete verbs, and omit filler. Use [$prose](../prose/SKILL.md) for posts, emails, and messages in the author's voice. For docs, RFCs, readmes, PR descriptions, or commit messages, follow [technical-writing.md](references/technical-writing.md) and edit with [$unslop](../unslop/SKILL.md).
 
 ## Playbooks
 
@@ -104,4 +129,4 @@ Read the playbook whose trigger matches the task.
 
 ## Completion
 
-Finish when the requested outcome works on the relevant surface, required checks and reviews cover the final change, and no known in-scope repair remains. Verify child results against their artifacts. Report the outcome, evidence, and material gaps or risks. For code-changing work, finish the required DiffOwl checkpoint or report its exact coverage gap. PR work must meet the selected PR skill's completion criteria.
+Finish when the requested outcome works on the relevant surface, required checks and reviews cover the final change, and no known in-scope repair remains. Verify child results against their artifacts. Report the outcome, evidence, and material gaps or risks. Work that stops before a PR needs no DiffOwl review. PR work must meet the selected PR skill's completion criteria.

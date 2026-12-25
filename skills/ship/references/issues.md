@@ -22,9 +22,10 @@ Before merging, inspect automatic closing links and commit keywords. On GitHub,
 [automatic closure depends on the default branch](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue).
 If a merge would close an issue before its criteria pass or outside authorized
 scope, prepare a correction to the closing linkage and keep the merge pending.
-Follow [$open-pr](../../open-pr/SKILL.md) for an authorized PR edit; changes to
-commit keywords use the applicable commit or history authority. Re-read the
-resulting links and issue state before proceeding.
+For an authorized description edit, follow the
+[PR body guide](../../open-pr/references/pr-body.md). Changes to commit keywords
+use the applicable commit or history authority. Re-read the resulting links
+and issue state before proceeding.
 
 Completion: every scoped issue has a supported disposition, and automatic
 closures fit both the delivery result and authorized scope.
