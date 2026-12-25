@@ -22,7 +22,7 @@ Jstack is a Codex, Claude Code, and Antigravity plugin containing portable agent
 
 ## Rules
 
-- Follow the writing-for-agents style: state what to do, front-load critical constraints, and use direct instructions.
+- Follow the [writing-for-agents guide](skills/jesus-mode/references/writing-for-agents.md): state what to do, front-load critical constraints, and use direct instructions.
 - Do not add user-specific absolute paths.
 - Lead each model-invoked skill description with its trigger and keep it within 100 characters; skill listings truncate the rest.
 - Do not duplicate model routing in individual skills. Link to the shared routing table.

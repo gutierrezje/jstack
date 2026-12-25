@@ -16,7 +16,7 @@ Read [the global routing table](../jesus-mode/references/routes.md) before dispa
 4. Have the parent synthesize duplicates and reject findings unsupported by task evidence. Use the Reflect synthesizer route for one advisor only when the parent needs stronger judgment.
 5. Present Accepted, Rejected, and Backlog items. Obtain approval before editing global skills or instructions.
    Never edit a plugin-cache copy of a skill (for example under `~/.claude/plugins/` or `~/.codex/plugins/`). Show the destination first, such as a project or user skill folder, edit a copy there only after approval, and never open a PR or push.
-6. Route approved edits through `$skill-creator` and `$writing-for-agents`; route recurring tooling gaps into checks, scripts, or tracked backlog.
+6. Route approved edits through `$skill-creator` and the [writing-for-agents guide](../jesus-mode/references/writing-for-agents.md); route recurring tooling gaps into checks, scripts, or tracked backlog.
 7. Validate every edited skill and report applied, rejected, and deferred lessons.
 
 Completion means every accepted lesson has one durable destination and every rejected lesson has an evidence-based reason.
